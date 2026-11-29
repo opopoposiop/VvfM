@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://opopoposiop.github.io/VvfM/mikumikudayo-effects.html">
+<meta property="og:url" content="https://opopoposiop.github.io/VvfM/mikumikudayo-effects.html">
+<meta property="og:title" content="MikuMikuDayo用エフェクト集｜VvfM">
+<title>MikuMikuDayo用エフェクト集｜VvfM</title>
+<meta name="description" content="塩むすびが制作したMikuMikuDayo用エフェクトを紹介 アニメ調レンダラーや反射床 ダンスMV向けの演出を用途別に探せます">
+<link rel="stylesheet" href="style.css">
+<style>
+.dayo-hero{background:radial-gradient(ellipse at 83% 8%,#243d65 0%,transparent 53%),#0b1423;color:#fff;padding-block:64px 52px}
+.dayo-hero h1{font-size:clamp(30px,5vw,59px);line-height:1.2;letter-spacing:-.03em;margin:10px 0 18px;overflow-wrap:anywhere}
+.dayo-hero .eyebrow{color:#b6d2fa;margin:0}.dayo-lead{max-width:45em;color:#e1ebfa;font-size:clamp(16px,2vw,20px);line-height:1.8;margin:0 0 22px}
+.dayo-jumps{display:flex;flex-wrap:wrap;gap:8px}.dayo-jumps a{color:#eef6ff;border:1px solid #6580a5;border-radius:999px;padding:6px 14px;font-size:14px;min-height:38px}
+.dayo-body{padding-block:34px 60px;max-width:1130px}.dayo-body section{padding-block:26px;scroll-margin-top:15px}
+.dayo-body h2{font-size:clamp(22px,3vw,32px);margin:0 0 14px;letter-spacing:-.025em}.dayo-body h3{font-size:clamp(18px,2vw,23px);line-height:1.35;margin:5px 0 9px;overflow-wrap:anywhere}
+.dayo-note{border:1px solid #dbe2ee;background:#f5f7fb;border-radius:16px;padding:16px 20px;margin:0 0 8px;color:#424b5a}.dayo-note p{margin:0}
+.dayo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dayo-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #dbe2ee;border-radius:18px;background:#fff;padding:20px 22px}
+.dayo-card p{margin:0 0 12px;color:#424b5a}.dayo-card .dayo-tag{font-size:12px;font-weight:700;color:#234e80;background:#eaf2fc;border-radius:999px;padding:3px 10px;margin:0 0 5px}
+.dayo-card .dayo-req{font-size:13px;margin:0 0 13px}.dayo-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto}.dayo-links a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:650}
+.dayo-wide{grid-column:1/-1}.dayo-list{width:100%;margin:2px 0 15px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 20px;list-style:none}.dayo-list li{font-size:14px;padding:7px 0;border-bottom:1px solid #dbe2ee;color:#424b5a;overflow-wrap:anywhere}.dayo-list strong{color:#101827}
+
+.dayo-hq{display:block;padding:clamp(16px,3vw,32px)}.dayo-hq .dayo-tag{display:inline-block}.dayo-hq h3{font-size:clamp(22px,3vw,33px);margin-bottom:13px}.dayo-hq h4{font-size:clamp(18px,2.5vw,23px);margin:20px 0 8px}.dayo-hq .dayo-hq-env{background:#f5f7fb;border-radius:10px;padding:10px 14px;margin-bottom:16px}.dayo-hq code{overflow-wrap:anywhere}.dayo-hq-figure{margin:0 0 15px}.dayo-hq-figure img{display:block;width:min(100%,940px);height:auto;background:#eaf0f7;border-radius:12px}.dayo-hq-figure figcaption{color:#424b5a;font-size:13px;margin:7px 0 0}.dayo-hq-figure img[src*="standard"],.dayo-hq>figure img{background:#172133}.dayo-hq-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.dayo-hq-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 17px}.dayo-hq-settings div{background:#f5f7fb;border-radius:12px;padding:12px 14px}.dayo-hq-settings dt{font-weight:700;margin-bottom:6px}.dayo-hq-settings dd{margin:0;color:#424b5a;font-size:14px}.dayo-steps{padding-left:1.6em;margin:0 0 14px;color:#424b5a}.dayo-steps li{padding-bottom:5px}.dayo-hq .dayo-links{margin-top:14px}@media(max-width:760px){.dayo-hq-settings{grid-template-columns:minmax(0,1fr)}}
+
+.dayo-install-layout{margin-block:14px 12px}.dayo-hq-figure.dayo-install-layout img{background:#f5f7fb;border:1px solid #dbe2ee}.dayo-install-folders{margin-bottom:10px}
+/* 対応環境は色だけでなく ラベルでも区別 */
+.dayo-platforms{margin:0 0 8px}
+.dayo-platforms p+p{margin-top:8px}
+.dayo-platform{display:inline-block;border:1px solid transparent;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.dayo-platform--both{color:#0b4c40;background:#dff5ed;border-color:#a7decd}
+.dayo-platform--dayo{color:#493472;background:#f2ebfc;border-color:#d7c4ed}
+.dayo-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 5px}
+.dayo-tags .dayo-tag{margin:0}
+.dayo-preview-status{margin:0;padding:7px 20px;text-align:center;background:#eaf2fc;color:#234e80;font-size:14px}
+@media(max-width:640px){.dayo-hero{padding-block:36px 32px}.dayo-grid,.dayo-list{grid-template-columns:minmax(0,1fr)}.dayo-card{padding:16px}.dayo-body{padding-top:22px}.dayo-body section{padding-block:20px}}
+</style>
+</head>
+<body class="dayo-page">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header wrap">
+      <a class="brand" href="./" aria-label="VvfM ホーム">VvfM<span>VMD Viewer for Mac</span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="./#features">できること</a>
+        <a href="getting-started.html">始め方</a>
+        <a href="toonshader-hq.html">HQエフェクト</a>
+        <a href="video-export.html">動画出力</a>
+        <a href="./#faq">FAQ</a>
+        <a href="./#development-stories">コラム</a>
+        <a href="https://github.com/opopoposiop/VvfM">GitHub ↗</a>
+      </nav>
+    </header>
+<main id="main">
+  <div class="dayo-hero">
+    <div class="wrap">
+      <p class="eyebrow">MIKUMIKUDAYO EFFECTS</p>
+      <h1>MikuMikuDayo用エフェクト集</h1>
+      <p class="dayo-lead">キャラクターをアニメ調に描くシェーダーから ライブ会場の光やダンスの動きを引き立てる演出まで 塩むすびが制作したエフェクトと関連ツールを紹介します</p>
+      <nav class="dayo-jumps" aria-label="エフェクトの分類">
+        <a href="#renderers">アニメ調に描く</a>
+        <a href="#post">発光・反射</a>
+        <a href="#stage">ライブ・ダンス演出</a>
+        <a href="#tools">連番PNGの変換</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap dayo-body">
+    <aside class="dayo-note dayo-platforms" aria-label="対応環境の見分け方">
+      <p><span class="dayo-platform dayo-platform--both">VvfM／MikuMikuDayo 兼用</span>　<a href="#ssr">MMDayo_SSR</a>・<a href="#mobfes">MMDayo_MobFes</a>・<a href="#effects2-dance">Effects2のダンス演出7種</a>は Apple Silicon MacのVvfMでも使えます SSRとMobFesのVvfMでの動作については各カードをご覧ください</p>
+      <p><span class="dayo-platform dayo-platform--dayo">MikuMikuDayo 専用</span>　このラベルの付いた配布版はMikuMikuDayo向けです <code>.fxdayo</code> という拡張子だけでVvfM対応にはなりません</p>
+    </aside>
+    <aside class="dayo-note" aria-label="使う前に">
+      <p><strong>使う前に：</strong>このページは <a href="https://github.com/pennennennennenem/MikuMikuDayo">MikuMikuDayo</a> 向けとVvfMでも使えるエフェクトの案内です VvfM内蔵の <a href="toonshader-hq.html">ToonShader HQ</a> やMMD・MME用の <code>.fx</code> とは別です 対応する版や導入手順・利用条件は各エフェクトの説明をご確認ください</p>
+    </aside>
+    <section id="renderers" aria-labelledby="renderers-title">
+      <h2 id="renderers-title">アニメ調に描く</h2>
+      <div class="dayo-grid">
+<article class="dayo-card dayo-wide dayo-hq" id="toonshader-hq" aria-labelledby="dayo-hq-title">
+  <div class="dayo-tags"><p class="dayo-tag">RTX向けレンダラー</p><span class="dayo-platform dayo-platform--dayo">MikuMikuDayo 専用</span></div>
+  <h3 id="dayo-hq-title">VvfM ToonShader HQ for MikuMikuDayo</h3>
+  <p>VvfMのMetal版で使っていたトゥーン描画を MikuMikuDayo用のHLSLに移植したレンダラーです 明るい面と影を描き分けるアニメ調の陰影に 前髪が頬に落とす影や 足元の淡い陰 床への映り込みを重ねられます</p>
+  <p class="dayo-hq-env"><strong>動作環境</strong>　Windows／MikuMikuDayo 1.41／GeForce RTX／DirectX Raytracing（DXR）対応ドライバー<br>Mac版VvfM内蔵のToonShader HQとは別の配布物です</p>
+  <figure class="dayo-hq-figure">
+  <img src="images/mikumikudayo/asakusa-midori-rtx.jpg" width="1800" height="1012" alt="街並みを背に迷彩柄の帽子へ手を添える浅草みどり" loading="lazy" decoding="async">
+  <figcaption>浅草みどりをMikuMikuDayoのRTX版で描画｜PMXモデル：くれよん（crayon）氏 ver.1.12／原作：大童澄瞳『映像研には手を出すな！』／<a href="https://nicocrayon.exblog.jp/23844271/">モデル配布・利用規約</a></figcaption>
+</figure>
+  <h4>まず標準シーンを開く</h4>
+  <ol class="dayo-steps">
+    <li><a href="https://github.com/opopoposiop/MMDayo_ToonShaderHQ/releases/tag/v0.6.1">v0.6.1の配布ページ</a>で <code>MMDayo_ToonShaderHQ_RTX_v0.6.1.zip</code> を入手して展開し <code>renderer</code>・<code>postprocess</code>・<code>sample</code> の3つを <code>MikuMikuDayo.exe</code> がある書き込み可能な作業フォルダーにコピーします 同名のフォルダーがある場合は フォルダーごと置き換えず その中に配布ファイルを追加します
+      <figure class="dayo-hq-figure dayo-install-layout">
+        <img src="images/mikumikudayo/mikumikudayo-install-layout.png" width="2400" height="1358" alt="展開したRTX版ZIPから3つのフォルダーをコピーし MikuMikuDayo.exeと同じ階層に配置する図" loading="lazy" decoding="async">
+        <figcaption>左が展開したZIP 右がコピー先 <code>Standard.dayo</code> は <code>sample/VvfM_ToonHQ</code> の中にあります</figcaption>
+      </figure>
+      <dl class="dayo-hq-settings dayo-install-folders" aria-label="3つのフォルダーの役割">
+        <div><dt><code>renderer</code></dt><dd>人物やステージの陰影を描く <code>VvfM_ToonHQ.fxdayo</code> と関連ファイル</dd></div>
+        <div><dt><code>postprocess</code></dt><dd>描画後に陰や光のにじみを加えるエフェクトと操作用PMX</dd></div>
+        <div><dt><code>sample</code></dt><dd>最初に開く <code>Standard.dayo</code> と見本の人物・床や操作用モデル</dd></div>
+      </dl>
+    </li>
+    <li>MikuMikuDayoの「開く」から <code>sample/VvfM_ToonHQ/Standard.dayo</code> を選び 0〜30フレームを再生します</li>
+    <li>自分の素材で試すときはシーンを別名で保存し PMXを追加して 選んだモデルにVMDを読み込みます</li>
+  </ol>
+  <h4>撮りたいカットに合わせて調整する</h4>
+  <dl class="dayo-hq-settings">
+    <div><dt>顔のアップ｜前髪の落ち影</dt><dd>前髪が光を遮ると 頬の影も動きます 輪郭の太さは <code>OuterWidth</code> 影の縁の柔らかさは <code>RTSoftness</code> で調整できます 前髪の影を丁寧に撮るときは <code>ToonHQShadow32</code> を試します</dd></div>
+    <div><dt>足元と手元｜接触部の陰（AO）</dt><dd>床と靴や指の間にできる淡い陰です v0.6.0の見本では 足元は回転16本に周囲8点を加えた設定が 手元の細部は回転16本だけの設定が参照画像に近くなりました v0.6.1では録画用に回転32本も選べます</dd></div>
+    <div><dt>鏡が主役のカット｜鏡像の落ち影</dt><dd>鏡に映った頬にも前髪の落ち影を追加できます v0.6.1では鏡像の影を4・8・16・32本から選び 操作時は少なめ 録画時は必要に応じて増やします 自分の床に反射を付ける場合は材質に <code>mirror.txt</code> を割り当てます</dd></div>
+  </dl>
+  <div class="dayo-hq-pair">
+  <figure class="dayo-hq-figure">
+  <img src="images/mikumikudayo/ao-comparison.png" width="940" height="338" alt="浮き上がった靴の下の陰を5条件で比較 下段は参照との差" loading="lazy" decoding="async">
+  <figcaption>足元のAO比較｜左から固定16本・近傍追加のみ・回転のみ・回転と近傍追加・128本参照 下段は差を強調した画像</figcaption>
+</figure>
+  <figure class="dayo-hq-figure">
+  <img src="images/mikumikudayo/asakusa-midori-mirror-comparison.jpg" width="1776" height="1355" alt="浅草みどりの顔と平面鏡の比較 0・15フレームで落ち影なし・4本・8本・16本と直接撮影128本を並べた図" loading="lazy" decoding="async">
+  <figcaption>浅草みどりの前髪が鏡像の頬に落とす影｜上段は0フレームのv0.5.0（影なし）とv0.6.1（16本） 下段は0・15フレームの鏡像を上下反転して拡大 右端は鏡を外した直接撮影（128本）｜MikuMikuDayo 1.41／GeForce RTX 5060 Ti</figcaption>
+</figure>
+  </div>
+  <p>足元は検証用モデルの研究記録です 鏡像はくれよん（crayon）氏の「浅草みどり」ver.1.12で撮り直した作例です どちらも撮影条件での見え方を示すもので 他のモデルやGPUでの再生速度を保証するものではありません</p>
+  <h4>録画と配布版の違い</h4>
+  <p><code>Output</code> で録画範囲・解像度・フレームレートを選びます 背景を透明にしてPNGで録画すると 透過PNGの連番を別の背景と合成できます 髪や衣装の縁が気になる場合は FXAAを切って縦横2倍で出力し 別途用意した画像縮小ツールで縮小する方法もあります</p>
+  <p><strong>配布版 v0.6.1</strong> リリースページの Assets からRTX版ZIPを入手できます</p>
+  <div class="dayo-links">
+    <a href="https://github.com/opopoposiop/MMDayo_ToonShaderHQ">MMDayo_ToonShaderHQ の GitHub リポジトリ ↗</a>
+    <a href="https://github.com/opopoposiop/MMDayo_ToonShaderHQ/releases/tag/v0.6.1">RTX版 v0.6.1 の配布ページ ↗</a>
+    <a href="https://github.com/opopoposiop/MMDayo_ToonShaderHQ/blob/main/README.md">導入と画質設定 ↗</a>
+  </div>
+</article>
+<article class="dayo-card">
+  <div class="dayo-tags"><p class="dayo-tag">トゥーンレンダラー</p><span class="dayo-platform dayo-platform--dayo">MikuMikuDayo 専用</span></div>
+  <h3>MMDayo_ToonShader</h3>
+  <p>明るい面と2段階の影でキャラクターをアニメ調に描きます 影色や輪郭線の太さを操作用PMXのモーフで調整できます</p>
+  <p class="dayo-req">操作用PMXと初期値VMDを使用 レイトレーシングによる陰影には対応環境が必要</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/MMDayo_Effects2/tree/main/MMDayo_ToonShader" aria-label="MMDayo_ToonShader のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/MMDayo_Effects2/blob/main/MMDayo_ToonShader/README.md" aria-label="MMDayo_ToonShader の導入手順・動作環境">導入手順・動作環境 ↗</a></div>
+</article>
+      </div>
+    </section>
+    <section id="post" aria-labelledby="post-title">
+      <h2 id="post-title">発光と映り込みを足す</h2>
+      <div class="dayo-grid">
+<article class="dayo-card">
+  <div class="dayo-tags"><p class="dayo-tag">後処理・発光</p><span class="dayo-platform dayo-platform--dayo">MikuMikuDayo 専用</span></div>
+  <h3>MMDayo_AL（PPAL）</h3>
+  <p>材質などから発光色を取り出し 光のにじみや星形のグレアを重ねます ネオンやステージ照明を強調したいときに使えます</p>
+  <p class="dayo-req">YRZFXの後処理に対応した環境が必要 AutoLuminousを参考にした独立実装</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/MMDayo_Effects2/tree/main/MMDayo_AL" aria-label="MMDayo_AL（PPAL） のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/MMDayo_Effects2/blob/main/MMDayo_AL/README.md" aria-label="MMDayo_AL（PPAL） の導入手順・動作環境">導入手順・動作環境 ↗</a></div>
+</article>
+<article class="dayo-card" id="ssr">
+  <div class="dayo-tags"><p class="dayo-tag">後処理・反射床</p><span class="dayo-platform dayo-platform--both">VvfM／MikuMikuDayo 兼用</span></div>
+  <h3>MMDayo_SSR</h3>
+  <p>画面に描かれた人物や舞台を床に映し込みます 画面外の物体は反射に使えないため カメラの位置によって見え方が変わります</p>
+  <p class="dayo-req">MikuMikuDayo：YRZFXの後処理に対応した環境で使用<br>VvfM：対応するPMXと同名の <code>.fxdayo</code> を使用 床反射をMetalで近似再現します</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/MMDayo_Effects2/tree/main/MMDayo_SSR" aria-label="MMDayo_SSR のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/MMDayo_Effects2/blob/main/MMDayo_SSR/README.md" aria-label="MMDayo_SSR の導入手順・動作環境">導入手順・動作環境 ↗</a></div>
+</article>
+      </div>
+    </section>
+    <section id="stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">ライブとダンスを演出する</h2>
+      <div class="dayo-grid">
+<article class="dayo-card dayo-wide" id="mobfes">
+  <div class="dayo-tags"><p class="dayo-tag">ライブ演出</p><span class="dayo-platform dayo-platform--both">VvfM／MikuMikuDayo 兼用</span></div>
+  <h3>MMDayo_MobFes</h3>
+  <p>4,000本のペンライトで客席の遠景を彩ります 観客モデルは含まれず 4系統の色と発光をそれぞれ調整できます</p>
+  <p class="dayo-req">両アプリで <code>MobFesPenlight_3.pmx</code> と同名の <code>.fxdayo</code> を組み合わせて使用 VvfMのペンライト表示は MikuMikuDayo用のPPAL発光とは別です MikuMikuDayoで発光させる場合は <a href="https://github.com/opopoposiop/MMDayo_Effects2/blob/main/MMDayo_AL/README.md#導入方法">MMDayo_AL（PPAL）</a> を別途導入します</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/MMDayo_MobFes" aria-label="MMDayo_MobFes のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/MMDayo_MobFes/blob/main/README.md" aria-label="MMDayo_MobFes の導入手順・動作環境">導入手順・動作環境 ↗</a></div>
+</article>
+<article class="dayo-card dayo-wide" id="effects2-dance">
+  <div class="dayo-tags"><p class="dayo-tag">ダンスMV・7種類</p><span class="dayo-platform dayo-platform--both">VvfM／MikuMikuDayo 兼用</span></div>
+  <h3>MMDayo_Effects2</h3>
+  <p>振り付けの見せ場に光や残像を重ねるエフェクト集です 以下の7種類すべてが VvfM と MikuMikuDayo の両方で使えます 付属の見本PMX・VMDで効果を確認できます 同じリポジトリのAL・SSR・ToonShaderは各カードをご覧ください</p>
+  <ul class="dayo-list">
+    <li><strong>WristRibbon</strong>　手首に光の帯が残る</li>
+    <li><strong>LowStageFog</strong>　床に沿って霧が流れる</li>
+    <li><strong>KiraParticles</strong>　舞台に星形の光が漂う</li>
+    <li><strong>GoboLight</strong>　床や壁に窓枠模様の光を投影する</li>
+    <li><strong>StepRipple</strong>　着地した足元から波紋が広がる</li>
+    <li><strong>CostumeEmbroidery</strong>　衣装の刺繍に沿って光が走る</li>
+    <li><strong>PoseEcho</strong>　過去のポーズがその場に残る</li>
+  </ul>
+  <p class="dayo-req">一部の演出を別のモデルや振り付けに使うときは 軌跡や衣装データの作り直しが必要です</p>
+  <p class="dayo-req">VvfMでは1種類ずつ「原文を実行」で試し 見本の53フレーム目で表示を確認できます 0と60フレーム目では効果が消える設定です</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/MMDayo_Effects2" aria-label="MMDayo_Effects2 のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/MMDayo_Effects2/blob/main/README.md#見本を再生する" aria-label="MMDayo_Effects2 の導入手順と見本の再生">導入手順と見本の再生 ↗</a></div>
+</article>
+      </div>
+    </section>
+    <section id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">関連ツール：連番PNGを動画にする</h2>
+      <div class="dayo-grid">
+<article class="dayo-card dayo-wide">
+  <p class="dayo-tag">関連ツール・Windows 11 x64</p>
+  <h3>PNG Sequence Video Forge</h3>
+  <p>連番PNGをProRes 4444 MOVやAVIへ変換します 背景が透明な素材は アルファ付きのProRes 4444で書き出せます</p>
+  <p class="dayo-req">MikuMikuDayo用エフェクトではありません 音声の入出力は非対応</p>
+  <div class="dayo-links"><a href="https://github.com/opopoposiop/PngSequence" aria-label="PNG Sequence Video Forge のGitHub">GitHub ↗</a> <a href="https://github.com/opopoposiop/PngSequence/blob/main/README.md" aria-label="PNG Sequence Video Forge の導入手順・動作環境">導入手順・動作環境 ↗</a> <a href="https://github.com/opopoposiop/PngSequence/releases" aria-label="PNG Sequence Video Forge の配布ページ">配布ページ ↗</a></div>
+</article>
+      </div>
+    </section>
+    <aside class="dayo-note" aria-label="関連コラム"><p>VvfMで <code>.fxdayo</code> を採用した背景は <a href="development-03.html">開発コラム 第3回「エフェクトを作る楽しさをMacにも」</a> で紹介しています</p></aside>
+  </div>
+</main>
+<footer class="wrap"><p><strong>VMD Viewer for Mac / VvfM</strong><br>Apple Silicon Mac向けMMD動画制作アプリ</p><div><a href="./">ホーム</a><a href="getting-started.html">始め方</a><a href="https://x.com/opoposio1">作者のX</a><a href="https://www.nicovideo.jp/user/617712/video">ニコニコ動画</a><a href="https://github.com/opopoposiop/VvfM/blob/main/LICENSING.md">ライセンス</a><a href="https://github.com/opopoposiop/VvfM/blob/main/Licenses/VMDViewer-EULA-ja.md">EULA</a></div></footer>
+</body>
+</html>
