@@ -2,7 +2,7 @@
 
 # MacでMMD動画制作｜VMD Viewer for Mac（VvfM）
 
-**Mac版アプリは配布停止中です。** [配布状況とリリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)｜[導入・初回起動](GUIDE.md#導入と起動)｜[スペックシート](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)
+**Mac版アプリ v0.59.19 の配布を再開しました。** [ダウンロードとリリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)｜[導入・初回起動](GUIDE.md#導入と起動)｜[スペックシート](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)
 
 [EULA 日本語原本](Licenses/VMDViewer-EULA-ja.md)｜[English](Licenses/VMDViewer-EULA-en.md)
 
@@ -43,7 +43,7 @@
 
 macOS 14以降のMetal対応Mac(M2以降)が必要です。Intel CPU搭載のMacでは動作しません。
 
-2026年11月28日現在、Mac版のアプリZIPは配布を停止しています。 すでに公式ZIPをお持ちの方は、[導入・初回起動](GUIDE.md#導入と起動)を参照してください。
+[v0.59.19のリリース](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)の Assets から [`VMD.Viewer.app.zip`](https://github.com/opopoposiop/VvfM/releases/download/v0.59.19/VMD.Viewer.app.zip) をダウンロードできます。起動方法は[導入・初回起動](GUIDE.md#導入と起動)を参照してください。
 
 モデル・モーション・音源は、利用許諾を確認したものを別途用意します。
 

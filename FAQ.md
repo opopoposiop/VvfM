@@ -12,7 +12,7 @@
 
 ### どのファイルをダウンロードすればよいですか？
 
-2026年11月28日現在、Mac版のアプリZIPは配布を停止しています。 [v0.59.19の配布状況](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)をご確認ください。公式ZIPをお持ちの方は[導入と起動](GUIDE.md#導入と起動)へ進んでください。
+[v0.59.19のリリース](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)の Assets から `VMD.Viewer.app.zip` をダウンロードします。ZIPを展開したら[導入と起動](GUIDE.md#導入と起動)へ進んでください。
 
 ## モデルとモーション
 
