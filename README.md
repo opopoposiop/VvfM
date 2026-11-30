@@ -2,7 +2,7 @@
 
 # MacでMMD動画制作｜VMD Viewer for Mac（VvfM）
 
-**Mac版アプリ v0.59.19 の配布を再開しました。** [ダウンロードとリリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)｜[導入・初回起動](GUIDE.md#導入と起動)｜[スペックシート](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)
+**Mac版アプリ v0.59.36（build733）を公開しました。** [ダウンロードとリリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36)｜[導入・初回起動](GUIDE.md#導入と起動)｜[スペックシート](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)
 
 [EULA 日本語原本](Licenses/VMDViewer-EULA-ja.md)｜[English](Licenses/VMDViewer-EULA-en.md)
 
@@ -20,12 +20,12 @@
 
 ![VvfM v0.58.4／build569のメイン画面](images/v0.58.4-build569/01-overview.png)
 
-## v0.59.19の更新内容
+## v0.59.36の更新内容
 
-- **Codexとモーションを編集**　同じMacのCodexに「右腕を上げて」「足が滑る区間を探して」などと依頼できます。元の動きと候補を同じ構図で見比べ、採用するキーをまとめて登録できます。[Codexとの接続・操作例](GUIDE.md#codexとモーションを編集する)
-- **材質の表示切替**　モデル行の右クリックから、前髪やアクセサリーだけを隠せます。表示状態はモデルごとに作品に保存されます。
-- **操作ガイドと合成素材**　ビューポート左下で現在のモードの操作を確認できます。人物マスクと深度を同時に出力するときは、完成動画をMOVに固定し、保存先に拡張子 `.vmdpasses` を表示します。
-- **編集と再生の応答**　コマ送り、大型VMDのモーフ編集、等倍MetalFXのウインドウ再生を改善しました。無制限再生では、自動ループの先頭が映ると次の姿勢の描画を始めます。
+- **モーフ編集とタイムライン**　大型作品でモーフキーを動かした後の表情確認とコマ送りが速くなりました。時間ルーラーをドラッグしてコマを探せます。[タイムラインの基本](GUIDE.md#タイムラインの基本)
+- **空・照明・材質**　夕空や日没後の薄明を描き、PBR材質への映り込みと遠景の霞を別々に調整できます。矩形面光源、肌の表面下散乱、薄膜、材質ごとの透過影にも対応しました。[ToonShader HQのエフェクト](GUIDE.md#toonshader-hqのエフェクト)
+- **透過動画の仕上げ**　ProRes 4444／4444 XQの単体MOVで暗部と透明度の階調を増やし、等倍でも動く毛先の色ずれを抑えられます。[透明な素材を書き出す](GUIDE.md#透明な素材を書き出す)
+- **Codexで仕上がりを確認**　透過MOVの同じコマを黒・白の背景で比較できます。材質の影、照明・露出・Bloomのキー、口パクで見直す区間も調べられます。[Codexの操作例](GUIDE.md#codexとモーションを編集する)
 
 [版ごとの更新履歴](CHANGELOG.md)
 
@@ -43,7 +43,7 @@
 
 macOS 14以降のMetal対応Mac(M2以降)が必要です。Intel CPU搭載のMacでは動作しません。
 
-[v0.59.19のリリース](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.19)の Assets から [`VMD.Viewer.app.zip`](https://github.com/opopoposiop/VvfM/releases/download/v0.59.19/VMD.Viewer.app.zip) をダウンロードできます。起動方法は[導入・初回起動](GUIDE.md#導入と起動)を参照してください。
+[v0.59.36のリリース](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36)の Assets から [`VMD.Viewer.app.zip`](https://github.com/opopoposiop/VvfM/releases/download/v0.59.36/VMD.Viewer.app.zip) をダウンロードできます。起動方法は[導入・初回起動](GUIDE.md#導入と起動)を参照してください。
 
 モデル・モーション・音源は、利用許諾を確認したものを別途用意します。
 
@@ -76,7 +76,7 @@ MikuMikuDanceとの画像・物理・エフェクトの完全一致は保証し�
 - [FAQ](FAQ.md):困ったときに確認
 - [更新履歴](CHANGELOG.md):アプリリリースバージョンの更新履歴
 - [技術ガイド](VvfM_Technical_Note.md)：編集・描画・保存の仕組み、形式互換、性能の検証範囲
-- スペックシート：[PDF](docs/spec-sheet/VMDViewer_SpecSheet_ja.pdf)／[Markdown](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)。2026年11月23日・配布版v0.59.19／build695基準
+- スペックシート：[Markdown版（v0.59.36）](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)／[PDF版（v0.59.19）](docs/spec-sheet/VMDViewer_SpecSheet_ja.pdf)
 - [.fxdayo資料の案内](docs/fxdayo/README.md)：開発者向け解説、教材、対応条件と現行版との差分
 - [ライセンス適用範囲](LICENSING.md)／[MIT原文](LICENSE)／[EULA日本語原本](Licenses/VMDViewer-EULA-ja.md)・[英訳](Licenses/VMDViewer-EULA-en.md)／[第三者通知](THIRD_PARTY_NOTICES.md)
 - [Issues](https://github.com/opopoposiop/VvfM/issues)：不具合報告。アプリの版、Macの環境、操作手順、エラーを添えてください

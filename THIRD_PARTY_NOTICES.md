@@ -127,17 +127,21 @@ THE SOFTWARE.
 - source 2ファイル、PNG 20ファイル（Supplementsを含む参考素材）、原readmeを同梱。配布appでは `VMDViewerForMac_VMDViewer.bundle/BuiltinEffects/Rhinestone/` に収容し、共通の内容manifestで識別する。
 - Viewer版は座標・微分・Toon・影を既存Metal描画へ接続した近似。発光用の計算はViewerのHDR emission／Bloomへ接続し、MMEやAutoLuminous全体の互換を表明するものではない。原ファイルとViewer側の実装を区別する。
 
+## CORTAO
+
+The optional ToonShader HQ contact shadows use a Metal adaptation of the CORTAO v1.0.3 main pass and the upstream 24×24×16 lookup table for 16 rays. Copyright © 2026 Daniel Isheden. The Mac app includes the MIT license alongside the table in its resource bundle at `CORTAO/LICENSE.txt`. [CORTAO source](https://github.com/theagentd/CORTAO/tree/420b168d88dd6f9276077ba62f3711cac9d7b46c)
+
 ## Generic `.fxdayo` source program toolchain (v0.56.16)
 
 The app bundles project-built compiler tools in `Contents/Resources/FxDayoToolchain`.
 They do not require Homebrew on the user's Mac. Exact revisions and file hashes
 are recorded in the bundled `manifest.json`; upstream notices are preserved in
-its `licenses` directory.
+its `licenses` directory, including DXC’s `dxc-ThirdPartyNotices.txt` and `dxc-lib-Support-COPYRIGHT.regex`.
 
 - [Google Jsonnet](https://github.com/google/jsonnet), v0.21.0 / `bbb38f1020be1f5aed560928fb839b2c448cefb4`: Apache-2.0, with the embedded md5, nlohmann/json, rapidyaml, c4core and fast_float notices. The amalgamated rapidyaml header is retained verbatim to preserve its embedded dependency notices.
 - [Microsoft DirectXShaderCompiler](https://github.com/microsoft/DirectXShaderCompiler), v1.9.2609 / `01b62ad47db7dee3dd33f90e7339cf9e860b3f93`: upstream LLVM NCSA license and third-party notices, including the HLSL headers under Apache-2.0 with LLVM Exceptions, including its pinned DirectX-Headers, SPIRV-Headers and SPIRV-Tools dependencies.
 - [Khronos SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross), `aa217aeb6c9f0ace7a0ab233b28807edf45eb165`: Apache-2.0.
-- [MikuMikuDayo](https://github.com/pennennennennennenem/MikuMikuDayo) 1.30 SDK: six original HLSL headers under `Sources/VMDViewer/Resources/Dayo130SDK`, byte-preserving copies from the 1.30 distribution. Copyright (c) 2024 pennennennennennenem, MIT. The original license is `LICENSE.txt` in that directory, with header hashes in `manifest.json`. The distribution's corresponding upstream commit is unverified.
+- [MikuMikuDayo](https://github.com/pennennennennennenem/MikuMikuDayo) 1.30 SDK: six original HLSL headers under `Sources/VMDViewer/Resources/Dayo130SDK`, byte-preserving copies from the 1.30 distribution. Copyright (c) 2024 pennennennennennenem, MIT. The Mac app includes the SDK headers, `Dayo130SDK/LICENSE.txt`, `Dayo130SDK/manifest.json`, and `FxDayoDefinition.schema.json` in its resource bundle. The distribution's corresponding upstream commit is unverified.
 
 `scripts/build-fxdayo-toolchain.sh` builds the pinned tools locally with a macOS 14.0 deployment target; `scripts/stage-fxdayo-toolchain.py` stages their binaries and notices. The MikuMikuDayo application and the external MotionBlur PMX/effect test asset are not bundled with VMD Viewer.
 
