@@ -77,7 +77,7 @@ MikuMikuDanceとの画像・物理・エフェクトの完全一致は保証し�
 - [FAQ](FAQ.md):困ったときに確認
 - [更新履歴](CHANGELOG.md):アプリリリースバージョンの更新履歴
 - [技術ガイド](VvfM_Technical_Note.md)：編集・描画・保存の仕組み、形式互換、性能の検証範囲
-- スペックシート：[Markdown版（v0.59.52）](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)／[PDF版（v0.59.19）](docs/spec-sheet/VMDViewer_SpecSheet_ja.pdf)
+- スペックシート：[Markdown版（v0.59.52）](docs/spec-sheet/VMDViewer_SpecSheet_ja.md)／[PDF版（v0.59.52）](docs/spec-sheet/VMDViewer_SpecSheet_ja.pdf)
 - [.fxdayo資料の案内](docs/fxdayo/README.md)：開発者向け解説、教材、対応条件と現行版との差分
 - [ライセンス適用範囲](LICENSING.md)／[MIT原文](LICENSE)／[EULA日本語原本](Licenses/VMDViewer-EULA-ja.md)・[英訳](Licenses/VMDViewer-EULA-en.md)／[第三者通知](THIRD_PARTY_NOTICES.md)
 - [Issues](https://github.com/opopoposiop/VvfM/issues)：不具合報告。アプリの版、Macの環境、操作手順、エラーを添えてください

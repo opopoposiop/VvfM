@@ -4,7 +4,7 @@
 
 PMXモデルとVMDモーションを読み込み、ボーン・表情・カメラを編集して、音声付きの動画を書き出せるMac用アプリです。Codexを接続すると、編集中の作品でポーズや構図の候補を比較できます。
 
-[Mac版アプリをダウンロード](https://github.com/opopoposiop/VvfM/releases/download/v0.59.52/VMD.Viewer.app.zip) ｜ [リリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52) ｜ [PDF版（v0.59.19）](VMDViewer_SpecSheet_ja.pdf)
+[Mac版アプリをダウンロード](https://github.com/opopoposiop/VvfM/releases/download/v0.59.52/VMD.Viewer.app.zip) ｜ [リリース詳細](https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52) ｜ [PDF版（v0.59.52）](VMDViewer_SpecSheet_ja.pdf)
 
 ## 1. 製品・動作環境
 
