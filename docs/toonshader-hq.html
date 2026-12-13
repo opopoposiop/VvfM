@@ -55,8 +55,8 @@
 <h1>光と陰影で<br>作品の表情を</h1>
 <p class="lead">MacでMMD作品を仕上げる ToonShader HQ</p>
 <p>Toonの陰影を土台に 輪郭線 縁の光 発光のにじみ ピントのぼけを重ねる Apple SiliconネイティブのVvfMで 見せたい表情に合わせて調整するためのガイドです</p>
-<p class="guide-note">公開配布版 v0.58.18 を基準に作成 確認日：2026年11月16日 画面例は v0.58.4／build569 のため 配置や項目は使用中の版と異なる場合があります</p>
-<p class="guide-note"><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36">v0.59.36のMac版ZIPを配布中です</a> この解説の確認基準はv0.58.18のままです v0.59.36では 空と大気 矩形面光源 材質別の斜線ハッチングなどが加わりました 詳細はリリース情報をご確認ください</p>
+<p class="guide-note">基本操作の参照版はv0.58.18（2026年11月16日確認） 画面例はv0.58.4／build569のため 配置や項目が異なる場合があります</p>
+<p class="guide-note"><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">v0.59.52のMac版ZIPを配布中です</a> 2026年12月13日更新　<a href="#local-toon">局所光のセル表現と網点の使い方 ↓</a></p>
 <div class="hq-overview"><div><strong>形を見せる</strong><p>陰影・PMXエッジ・AOで 顔と衣装の立体感を整える</p></div><div><strong>光を演出する</strong><p>RimLightとBloomで 人物の縁やステージの光を印象的に</p></div><div><strong>視線を集める</strong><p>DoFと色調整で 主役と背景の距離感をつくる</p></div></div>
 </header></div>
 <div class="guide-layout wrap hq-main-layout">
@@ -93,16 +93,28 @@
 <div class="hq-compare"><figure class="guide-figure"><img src="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/10-dof-off.png" alt="DoF OFFの実画面 人物と背景の柱がはっきり見える" loading="lazy"><figcaption><strong>DoF OFF</strong>：人物と背景の細部を見せる</figcaption></figure><figure class="guide-figure"><img src="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/11-dof-on.png" alt="DoF ONの実画面 人物にピントを合わせ 背景をぼかしている" loading="lazy"><figcaption><strong>DoF ON</strong>：背景をぼかして人物へ視線を集める</figcaption></figure></div>
 <p class="guide-note">比較は公開マニュアルのv0.58.4／build569 同一450フレーム・VMDカメラ ON側はF/1.00 人物の左目を追従先にした例です type1追加前の画像で type1／type2の比較ではありません</p></section>
 
-<section id="material"><p class="hq-label">04 / MATERIAL</p><h2>顔・髪・衣装を 個別に調整する</h2><p>シーン全体を変えるHQ調整とは別に<strong>「FX → 材質」</strong>でモデルと材質を選んで編集できます 対象が合っていることを確認し 変更後は「変更を適用」で確定します</p>
+<section id="material"><p class="hq-label">04 / MATERIAL</p><h2>顔・髪・衣装を 個別に調整する</h2><p>シーン全体を変えるHQ調整とは別に<strong>「FX → 材質」</strong>でモデルと材質を選んで編集できます 対象が合っていることを確認し 変更後は「適用」を押します</p>
+<h3 id="local-toon">衣装にだけ網点を入れる</h3>
+<p>v0.59.52では 点光源やスポットライトの当たる部分に セル調の境界を作れます 光の当たり方を決めてから 材質ごとに網点の強さを変えてみましょう</p>
+<ol>
+<li><strong>高品質Toonエフェクト調整 → 局所照明と霧</strong> で「局所光を使用」をオンにし 光の位置と照射対象を決めます</li>
+<li>「局所光の表現」を「セル」にして 「模様」が「なし」の状態で「境界の幅」を調整します</li>
+<li><strong>FX → 材質</strong> で衣装の標準材質を選び 「材質の陰影と輪郭」で「局所光のセル表現を使う」をオンにして適用します</li>
+<li>「局所照明と霧」に戻り 「模様」を「網点」にします 顔にも同じセル設定を使い 「模様の適用量」を衣装は1 顔は0にして適用します 顔には光の境界だけが残ります</li>
+</ol>
+<p>光が当たっているかを確かめるには 再生を止めて <strong>色と発光の比較 → 現在のフレームを取得 → 描画段階 → 局所光の寄与</strong> を選びます 比較画面は動画に入りません</p>
+<p class="guide-note">セル表現か材質の受光指定を保存した作品は形式63になり v0.59.36では開けません 旧版を使う場合は <strong>⌥⌘S</strong> で別名保存します</p>
+<h3>陰影や髪の艶を整える</h3>
+
 <dl><dt>局所光で顔の陰影が消える</dt><dd>標準HQ材質の「局所光で影を残す量」を上げます（v0.58.13以降） 0%は従来の明るさです</dd><dt>髪に帯状の艶をつくる</dt><dd>「髪の帯の強さ」を上げ 幅と「毛流れのUV軸」を調整します（v0.58.16以降） 必要ならRG方向マップを使用します UVの状態によって結果は変わります</dd><dt>遠景の細かい線が密集する</dt><dd>PMXエッジを「個別」にし 対象材質で「密集した内側線を薄くする」を使用します（v0.58.16以降） 指定した不透明材質の内側線を対象にします</dd></dl>
 <p>材質プレビューは適用済みの状態を表示します 未適用の配線 シーン全体のDoF 他モデルからの影・反射まで含む最終画面ではないため メインのViewerでも確認してください</p></section>
 
 <section id="advanced"><p class="hq-label">05 / SCOPE</p><h2>拡張機能と できることの境界</h2>
 <p>HQには環境光・局所照明などの拡張もあります まず基本効果で絵を整え 必要な機能だけ追加する方法がおすすめです</p>
-<div class="hq-table-wrap"><table class="hq-table"><caption>v0.58.18の公開技術資料に基づく範囲</caption><thead><tr><th scope="col">機能</th><th scope="col">用途・制限</th></tr></thead><tbody>
+<div class="hq-table-wrap"><table class="hq-table"><caption>主な拡張機能と使える条件</caption><thead><tr><th scope="col">機能</th><th scope="col">用途・制限</th></tr></thead><tbody>
 <tr><td>環境IBL</td><td>環境画像による照明 2:1のRadiance HDR 2 MiB以下・最大4096×2048 回転・強度・不透明背景表示を設定できます</td></tr>
 <tr><td>局所反射probe</td><td>静的ステージを焼き込む実験機能 状態が変わると無効になる場合があり 古いprobeを使う出力は拒否されます</td></tr>
-<tr><td>局所光・体積霧</td><td>点・スポット光や霧の演出 公開技術資料では実験機能に分類されています</td></tr>
+<tr><td>局所光・体積霧</td><td>点光源やスポットライトの照射先をモデルごとに指定できます <a href="#local-toon">セル表現と網点</a>は標準材質で設定します 霧は空間全体の設定に従います</td></tr>
 <tr><td>散乱・速度ぼかし</td><td>肌・布の散乱 TAA時のモーションブラーなど 利用条件と画質・負荷の確認が必要です</td></tr>
 <tr><td>動画の時間方向露光</td><td>複数時刻のHDRを合成する限定機能 HQ AA OFF／FXAA edge OFF 原文postprocessなしなどの条件があります</td></tr></tbody></table></div>
 <div class="guide-callout"><strong>EeveeやMMEを そのまま動かす仕組みではありません</strong><p>参照した表現と VvfMのMetal実装は区別してください Eeveeの全機能・材質互換や MMEの任意の.fxファイルの実行を保証しません MMDayo_SSRなどの.fxdayo対応も 確認済みの原文・PMX・コントローラーや対応profileに限定されます HQの設定だけで任意の床を完全な鏡にできるという意味ではありません</p></div>
@@ -125,10 +137,10 @@
 <details><summary>透明背景にも光のにじみを残せますか？</summary><p>透明出力ではRGBとalphaの扱いに制約があります 背景のあるプレビューと同じ見た目になるとは限りません 使用するコーデックとエフェクトの組合せを短い出力で確認し<a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md">マニュアルの動画出力・透明背景の説明</a>を参照してください</p></details>
 </div></section>
 
-<section id="references"><p class="hq-label">08 / REFERENCE</p><h2>対応版と 詳しい資料</h2><p>このページは<strong>公開配布版v0.58.18</strong>と公開マニュアルを基準に 開発資料の機能説明・設定名を照合して作成しました 開発中の追加機能を 配布版で使える機能として混在させていません</p>
-<ul><li><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.58.18">説明の基準とした配布版：v0.58.18</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md">一般ユーザーマニュアル：操作・保存・エフェクト</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/VvfM_Technical_Note.md">技術ガイド：描画方式・HQ拡張・検証範囲</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/CHANGELOG.md">更新履歴：使用中の版との違いを確認</a></li></ul>
+<section id="references"><p class="hq-label">08 / REFERENCE</p><h2>対応版と 詳しい資料</h2><p>基本操作は配布版v0.58.18の資料を基にしています 局所光のセル表現と保存形式は<a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md#局所光にセルと網点を使う">v0.59.52の手順</a>をご覧ください</p>
+<ul><li><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.58.18">基本操作の参照版 v0.58.18</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md">一般ユーザーマニュアル：操作・保存・エフェクト</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/VvfM_Technical_Note.md">技術ガイド：描画方式・HQ拡張・検証範囲</a></li><li><a href="https://github.com/opopoposiop/VvfM/blob/main/CHANGELOG.md">更新履歴：使用中の版との違いを確認</a></li></ul>
 <p class="guide-note">掲載画像は公開マニュアルの既存素材を使用しています モデル・ステージ・モーションなどの利用条件は それぞれの配布元の規約を確認してください</p></section>
-<section class="guide-next"><h2>まずは ひとつのカットから</h2><p>輪郭 光 ピント 見せたいものに合わせて一つずつ調整し 短い動画で確かめてみましょう</p><p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36">v0.59.36の配布ページを開く ↗</a> · <a href="getting-started.html">導入・操作ガイド</a> · <a href="./">VvfMトップページ</a></p></section>
+<section class="guide-next"><h2>まずは ひとつのカットから</h2><p>輪郭 光 ピント 見せたいものに合わせて一つずつ調整し 短い動画で確かめてみましょう</p><p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">v0.59.52の配布ページを開く ↗</a> · <a href="getting-started.html">導入・操作ガイド</a> · <a href="./">VvfMトップページ</a></p></section>
 </article></div>
 </main>
 <footer class="wrap"><p><strong>VMD Viewer for Mac / VvfM</strong><br>Apple Silicon Mac向けMMD動画制作アプリ</p><div><a href="./">ホーム</a><a href="getting-started.html">始め方</a><a href="https://x.com/opoposio1">作者のX</a><a href="https://www.nicovideo.jp/user/617712/video">ニコニコ動画</a><a href="https://github.com/opopoposiop/VvfM/blob/main/LICENSING.md">ライセンス</a><a href="https://github.com/opopoposiop/VvfM/blob/main/Licenses/VMDViewer-EULA-ja.md">EULA</a></div></footer>

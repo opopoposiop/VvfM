@@ -13,6 +13,19 @@
 
 ## Bullet Continuous Collision Detection and Physics Library 3.25
 
+VMD Viewer adds a thread-local scheduler context to `btThreads.h/.cpp` for
+bounded rigid-body workers. It corrects the batched split-impulse convergence
+check in `btSequentialImpulseConstraintSolverMt.h/.cpp`, orders joint feedback,
+contact body IDs and the per-joint iteration limit, and avoids writing shared
+kinematic velocity in `btSolverBody.h` and shared kinematic inputs
+in parallel islands. It removes an unused shared diagnostic counter from
+`btSequentialImpulseConstraintSolver.cpp`. `btRigidBody.cpp` allocates debug
+IDs atomically and `btDiscreteDynamicsWorld.cpp` omits the unused shared CCD
+diagnostic counter so independent worlds can run concurrently.
+Scalar and soft-body worlds retain their original solver-body mapping.
+`btCollisionDispatcherMt.cpp/.h` exposes the merge phase and
+`btSimulationIslandManagerMt.cpp/.h` counts active islands before merging.
+
 VMD Viewer includes the required Bullet 3.25 bridge sources under
 `Sources/MMDBulletBridge`.  The source distribution carries the following
 zlib license notice (also present in `Sources/MMDBulletBridge/Bullet-LICENSE.txt`):

@@ -17,12 +17,12 @@
 <meta name="google-site-verification" content="J-O5AVknDOoGeZmMIt8It_xiSTIsqs5Ke5Kr5aalyoA" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VMD Viewer for Mac MCP はじめての操作マニュアル</title>
-<meta name="description" content="VvfM v0.59.36のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
+<meta name="description" content="VvfM v0.59.52のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
 <link rel="canonical" href="https://opopoposiop.github.io/VvfM/mcp-guide.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="VMD Viewer for Mac MCP はじめての操作マニュアル">
-<meta property="og:description" content="VvfM v0.59.36のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
+<meta property="og:description" content="VvfM v0.59.52のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
 <meta property="og:url" content="https://opopoposiop.github.io/VvfM/mcp-guide.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/vvfm-eyecatch.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,9 +59,9 @@
 <header class="guide-intro wrap">
 <p class="eyebrow">CODEX INTEGRATION</p>
 <h1>VMD Viewer for Mac MCP はじめての操作マニュアル</h1>
-<p><strong>最新の配布版：<a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36">v0.59.36</a></strong><br><strong>必要なもの：M2以降のMac・macOS 14以降・同じMacで動くCodex CLI</strong></p>
+<p><strong>最新の配布版：<a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">v0.59.52</a></strong><br><strong>必要なもの：M2以降のMac・macOS 14以降・同じMacで動くCodex CLI</strong></p>
 <p>MCPは、Codexが起動中のVMD Viewer for Mac（VvfM）に作品の状態を問い合わせるための接続です。「120Fの顔を見せて」「このカットだけカメラを少し引いたらどうなる？」と日本語で頼めます。まずは作品を変えずに見て、気に入った変更だけを登録します。</p>
-<p>基本手順の確認基準は v0.59.19 です。v0.59.36 では書き出し前の設定や、書き出した透過MOVの指定コマを黒・白背景で確認できるようになりました。詳しくはリリース情報をご覧ください。</p>
+<p>基本手順の確認基準は v0.59.19 です。v0.59.36 からは透過MOVの指定コマを黒・白背景で比較できます。v0.59.52 では、書き出し前に投影動画の接続も点検できます。</p>
 <a class="button" href="#connect">接続手順へ ↓</a>
 </header>
 <div class="guide-layout wrap">
@@ -69,8 +69,8 @@
 <article class="guide-content mcp-manual">
 <section id="connect"><h2>1. Macで接続する</h2>
 <ol>
-<li>VvfM v0.59.36を「アプリケーション」フォルダに入れて起動します。練習用の作品を開き、再生を止め、モデルを1体選択します。</li>
-<li>VvfMの <strong>設定 → 一般 → 外部連携 → Codexとの共有</strong> をONにします。初回はポーズ・カメラ・材質の変更許可をすべてOFFにしておきます。</li>
+<li>VvfM v0.59.52を「アプリケーション」フォルダに入れて起動します。練習用の作品を開き、再生を止め、モデルを1体選択します。</li>
+<li>VvfMの <strong>設定 → 一般 → 外部連携 → Codexとの共有</strong> をONにします。英語表示では <strong lang="en">Settings… → General → External Tools → Share with Codex</strong> です。初回はポーズ・カメラ・材質の変更許可をすべてOFFにしておきます。</li>
 <li>同じMac・同じmacOSログインユーザーで「ターミナル」を開き、Codex CLIに次の接続先を登録します。</li>
 </ol>
 <pre><code>codex mcp add vmd-viewer -- &quot;/Applications/VMD Viewer.app/Contents/Helpers/vmd-viewer-mcp&quot;</code></pre>
@@ -82,10 +82,10 @@
 <div class="mcp-table" tabindex="0" role="region" aria-label="やりたいこと・Codexへの依頼例"><table><thead><tr><th scope="col">やりたいこと</th><th scope="col">Codexへの依頼例</th></tr></thead><tbody>
 <tr><th scope="row">接続を確かめる</th><td>VvfMのMCPで、選択中のモデルと現在のシーンフレームを教えて。編集・保存はしないで。</td></tr>
 <tr><th scope="row">指定のコマを見る</th><td>シーンの120Fを、選択中のVMDカメラで1枚見せて。カメラモーションがなければ現在の構図で。再生位置は変えないで。</td></tr>
-<tr><th scope="row">書き出しの設定を点検する</th><td>動画書き出し画面に入力した設定を調べて。開始できない理由と注意点を分けて。実際には出力しないで。</td></tr>
+<tr><th scope="row">書き出しの設定を点検する</th><td>動画書き出し画面に入力した設定を調べて。投影に必要な動画が接続されているかも確認して、開始できない理由と注意点を分けて。実際には出力しないで。</td></tr>
 </tbody></table></div>
 <p>シーンFは作品全体の時刻です。VMDの30F/秒を基準にするため、120Fは4秒です。動画を60fpsで書き出す設定でも、この指定は変わりません。作品が短いときは範囲内のコマを選びます。単独コマのプレビューでは、前のフレームの描画結果を使う効果の見え方が連続再生と異なることがあります。</p>
-<p>書き出しの点検は、画面を開いていれば入力中の設定を確認します。点検で警告がなくても、保存先への書き込みや動画変換の成功までは確かめられません。</p>
+<p>書き出しの点検は、画面を開いていれば入力中の設定を確認します。透過出力で背景を省く場合も、スクリーン材質に映す動画は必要です。点検で警告がなくても、保存先への書き込みや動画変換の成功までは確かめられません。</p>
 </section>
 <section id="edit"><h2>3. 笑顔を試して 確認後に登録する</h2>
 <p>練習では作品を別名で保存してから始めます。笑顔のモーフがあるモデルを選び、再生を止めます。モーフ名が分からないときは、先に「選択中のモデルにある笑顔のモーフ名を確認して」と頼みます。</p>
@@ -119,7 +119,7 @@
 <li><strong>候補を登録できない</strong>：再生を止め、目的に合う許可を確認します。プレビュー後に作品や編集状態を変えた場合は、候補を作り直して比較してから登録します。</li>
 </ul>
 <p><strong>作業の終わり</strong>：必要な変更をVvfMの画面で保存し、「Codexとの共有」をOFFにするか、VvfMを終了します。編集許可は共有終了・次回起動時にOFFに戻ります。</p>
-<p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.36">配布と更新内容</a> · <a href="https://opopoposiop.github.io/VvfM/getting-started.html">VvfM導入ガイド</a> · <a href="https://opopoposiop.github.io/VvfM/video-export.html">動画出力ガイド</a></p>
+<p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">配布と更新内容</a> · <a href="https://opopoposiop.github.io/VvfM/getting-started.html">VvfM導入ガイド</a> · <a href="https://opopoposiop.github.io/VvfM/video-export.html">動画出力ガイド</a></p>
 </section>
 </article>
 </div>
