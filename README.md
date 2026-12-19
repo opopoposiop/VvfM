@@ -18,6 +18,8 @@
 
 **詳しい操作は [一般ユーザーマニュアル（GUIDE.md）](GUIDE.md) を参照してください。**
 
+表情やポーズを直す手順は、[VMD編集ツールの使い方（VMD_EDITING.md）](VMD_EDITING.md) にまとめています。[Web版でまばたきの作り方を試す](https://opopoposiop.github.io/VvfM/vmd-editing.html#blink)
+
 ![VvfM v0.58.4／build569のメイン画面](images/v0.58.4-build569/01-overview.png)
 
 ## v0.59.52の更新内容
@@ -74,6 +76,7 @@ MikuMikuDanceとの画像・物理・エフェクトの完全一致は保証し�
 ## ドキュメント・問い合わせ
 
 - [一般ユーザーマニュアル](GUIDE.md)：操作手順、ショートカット、対応範囲,確認事項
+- [VMD編集ガイド](https://opopoposiop.github.io/VvfM/vmd-editing.html) ／ [Markdown版](VMD_EDITING.md)　キーフレーム、ボーン、表情、カメラの編集とVMDの保存
 - [FAQ](FAQ.md):困ったときに確認
 - [更新履歴](CHANGELOG.md):アプリリリースバージョンの更新履歴
 - [技術ガイド](VvfM_Technical_Note.md)：編集・描画・保存の仕組み、形式互換、性能の検証範囲

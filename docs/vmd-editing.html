@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>
+(function (w, d, container) {
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  var tag = d.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
+  d.head.appendChild(tag);
+})(window, document, 'GTM-W75JZ67D');
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="google-site-verification" content="J-O5AVknDOoGeZmMIt8It_xiSTIsqs5Ke5Kr5aalyoA" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMD編集ガイド｜ボーン・表情・カメラの操作と保存｜VvfM</title>
+<meta name="description" content="VMD Viewer for Mac（VvfM）でキーフレームを登録し、ボーン・モーフ・カメラを編集する方法。まばたきの練習、口パクと目線、補間曲線、範囲を指定したVMD保存を図と画面例で解説します。">
+<link rel="canonical" href="https://opopoposiop.github.io/VvfM/vmd-editing.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="VMD編集ガイド｜VMD Viewer for Mac">
+<meta property="og:description" content="3つのキーでまばたきを作り、表情だけをVMDに保存。ボーン、口パク、カメラ、補間曲線の調整手順も紹介します。">
+<meta property="og:url" content="https://opopoposiop.github.io/VvfM/vmd-editing.html">
+<meta property="og:image" content="https://opopoposiop.github.io/VvfM/images/columns/VvfM-07-morph-timeline-build569.jpg">
+<meta property="og:image:alt" content="VvfMのモーフ編集画面とまばたきのタイムライン">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="vmd-editing.css">
+<script defer src="vmd-editing.js"></script>
+<script defer src="download-analytics.js"></script>
+</head>
+<body class="guide-page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W75JZ67D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header wrap">
+      <a class="brand" href="./" aria-label="VvfM ホーム">VvfM<span>VMD Viewer for Mac</span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="./#features">できること</a>
+        <a href="getting-started.html">始め方</a>
+        <a href="vmd-editing.html" aria-current="page">VMD編集</a>
+        <a href="toonshader-hq.html">HQエフェクト</a>
+        <a href="video-export.html">動画出力</a>
+        <a href="./#faq">FAQ</a>
+        <a href="./#development-stories">コラム</a>
+        <a href="https://github.com/opopoposiop/VvfM">GitHub ↗</a>
+      </nav>
+    </header>
+<main id="main">
+<!-- 説明文とリンクは編集できます。目次・本文・外部リンクで共用する id はそのままにしてください。
+     Codex用覚書　本文の変更時は VMD_EDITING.md の手順と版、まばたきの図も確認します。 -->
+<header class="editing-intro wrap">
+  <div>
+    <p class="eyebrow" lang="en">MOTION EDITING</p>
+    <h1>VMD編集ガイド</h1>
+    <p class="lead">3つのキーでまばたきを作り、目の動きだけをVMDに保存してみましょう。</p>
+    <p>VMD Viewer for Mac（VvfM）で、ポーズや表情を直したり、音に動きを合わせたり、カメラの寄り方を調整したりする手順を紹介します。</p>
+    <div class="editing-actions">
+      <a class="button" href="#blink">まばたきを試す ↓</a>
+      <a href="#contents">目次から探す ↓</a>
+      <a href="https://github.com/opopoposiop/VvfM/blob/main/VMD_EDITING.md">Markdown版 ↗</a>
+    </div>
+    <p class="guide-note">開発版 v0.59.57（build780）の日本語表示を基にしています。<a href="https://github.com/opopoposiop/VvfM/releases">配布版</a>では一部の機能やメニュー名が異なる場合があります。画面例は v0.58.4（build569）です。</p>
+  </div>
+  <figure class="guide-figure">
+    <a href="images/columns/VvfM-07-morph-timeline-build569.jpg"><img src="images/columns/VvfM-07-morph-timeline-build569.jpg" alt="左でまばたきのモーフを選び、下のタイムラインで表情と音声波形を確認する画面" width="1600" height="1036" fetchpriority="high"></a>
+    <figcaption>オレンジの線がまばたきの強さ、菱形が登録したキーです。画像を選ぶと拡大できます。</figcaption>
+  </figure>
+</header>
+<div class="guide-layout wrap">
+  <aside id="contents">
+    <nav class="guide-toc" aria-label="VMD編集の目次">
+      <strong>操作を探す</strong>
+      <ul>
+        <li><a href="#start">読み込みとキー登録</a></li>
+        <li><a href="#blink">まばたきの練習</a></li>
+        <li><a href="#timeline">タイムライン</a></li>
+        <li><a href="#bones">ボーンと左右反転</a></li>
+        <li><a href="#fingers">指操作と指ポーズ</a></li>
+        <li><a href="#layers">レイヤーと重み</a></li>
+        <li><a href="#ik">表示・IK・物理</a></li>
+        <li><a href="#contact">めり込みと足滑り</a></li>
+        <li><a href="#morph">モーフ編集</a></li>
+        <li><a href="#adjust">キーの一括補正</a></li>
+        <li><a href="#auto-blink">自動まばたき</a></li>
+        <li><a href="#lip-sync">口パク</a></li>
+        <li><a href="#gaze">カメラ目線</a></li>
+        <li><a href="#camera">カメラ操作</a></li>
+        <li><a href="#curves">補間曲線</a></li>
+        <li><a href="#save">VMDの保存</a></li>
+        <li><a href="#help">困ったとき</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="guide-content" aria-label="VMD編集の手順">
+<section id="start">
+<h2>編集を始める</h2>
+<p><strong>キー</strong>は、あるフレームに記録した姿勢・表情・構図です。画面下のタイムラインでは菱形で表示されます。赤い縦線が現在位置です。以下ではフレームを <strong>f</strong> と書きます。VMD の時間は <strong>30f で1秒</strong>。再生画面を 60 fps にしても、90f は開始から3秒です。</p>
+<p>⌘ は Command、⌥ は Option、⇧ は Shift です。操作に迷ったら <strong><span class="shortcut">⌥⌘/</span></strong> で現在のモードの「操作ガイド」を開きます。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/01-overview.png">メイン画面の例</a></p>
+<ol>
+<li><strong><span class="shortcut">⇧⌘O</span></strong> で PMX モデルを開き、左上のシーン一覧で編集するモデルの行を選びます。鍵を解除し、「Motion」にチェックを入れます。</li>
+<li>最初から合わせるときは「Offset」を <strong>0</strong> にし、現在フレーム欄に <strong>0</strong> を入力して Return を押します。</li>
+<li><strong><span class="shortcut">⌥⌘O</span></strong> で「VMDを開く…」を選び、モデル用の VMD を読み込みます。カメラ用の VMD を読み込むときは、先に <a href="#camera">カメラ1／カメラ2</a> を選びます。PMX だけで新しく動きを作る場合は、この読み込みを省いて最初のキーから登録できます。</li>
+<li><strong>Space</strong> で再生し、もう一度押して停止します。<strong><span class="shortcut">⌥⌘S</span></strong> で作業用プロジェクトを別名保存しておくと、元の状態に戻って試せます。</li>
+<li>直したいフレームに移動し、<strong>対象を選ぶ → 値を変える → キー登録 → 前後を再生</strong> の順で作業します。</li>
+</ol>
+<p class="attention"><strong>「未登録」のまま次のコマへ進まないでください。</strong> ボーンを動かしてマウスを離した時点では、姿勢を試している段階です。残すときは「キー登録」、戻すときは「編集取消」を押します。キーを登録した後にファイルへ残すには、別途 <a href="#save">保存</a> します。</p>
+<p>メイン画面では、入力欄からフォーカスを外して <strong>Return</strong> を押すと、選択中の対象にキーを登録できます。カメラの構図を残すときは、照明や HQ エフェクトの行を選んでいるとそちらに登録されるため、先にカメラの行を選びます。</p>
+<h3 id="append">途中から別の VMD を足す</h3>
+<p>追加したい位置へ移動し、同じモデルに <strong><span class="shortcut">⌥⌘O</span></strong> で次の VMD を読み込みます。「読込済みVMDへ追加しますか？」で対象を、「表示フレームからVMDを開始しますか？」で開始位置を確認します。<strong>同じ種類・名前・時刻のキーは、後から読み込む値で更新されます。</strong> 重ねたくない場合はここでキャンセルします。</p>
+<p>「Offset」は、作品の中でそのモデルの動き始めを何フレームずらすかを表します。ボーンとモーフはモデル内の時刻、カメラは作品全体の時刻を使います。</p>
+<table>
+<thead>
+<tr>
+<th scope="col">例</th>
+<th scope="col" style="text-align:right">作品全体の位置</th>
+<th scope="col" style="text-align:right">モデル内の位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offset が +20f のモデルで動き始める</td>
+<td style="text-align:right">20f</td>
+<td style="text-align:right">0f</td>
+</tr>
+<tr>
+<td>そのモデルに作品の 100f から別の VMD を追加する</td>
+<td style="text-align:right">100f</td>
+<td style="text-align:right">80f</td>
+</tr>
+<tr>
+<td>追加した VMD の 10f のキーが現れる</td>
+<td style="text-align:right">110f</td>
+<td style="text-align:right">90f</td>
+</tr>
+</tbody>
+</table>
+<p>作品の表示位置を最も近い整数に丸めてから Offset を引いた値が、負の数や小数になると読み込みが止まります。開始位置を決め直し、モデル内の位置を 0 以上の整数に合わせます。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="blink">
+<h2>まばたきを一度入れる</h2>
+<p>ブラウザで試すには、<a href="#blink-graph">まばたきの図</a>でフレームを動かしてみてください。</p>
+<p>アプリでは「まばたき」がある<a href="#start">PMX モデルを読み込み</a>、既存の目のキーがない区間を使います。ここでは Offset を 0 にします。</p>
+<ol>
+<li><strong><span class="shortcut">⌘2</span></strong> でモーフ編集に切り替え、「目」から「まばたき」を選びます。</li>
+<li>現在フレーム欄で下表の位置へ順に移動します。<strong>毎回、値を変えたら「キー登録」を押してから</strong>次へ進みます。</li>
+</ol>
+<table class="short-values">
+<thead>
+<tr>
+<th scope="col" style="text-align:right">フレーム</th>
+<th scope="col" style="text-align:right">値</th>
+<th scope="col">顔の変化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">30f</td>
+<td style="text-align:right">0</td>
+<td>目を開いた状態から始める</td>
+</tr>
+<tr>
+<td style="text-align:right">33f</td>
+<td style="text-align:right">1</td>
+<td>目を閉じる</td>
+</tr>
+<tr>
+<td style="text-align:right">37f</td>
+<td style="text-align:right">0</td>
+<td>目を開いた状態へ戻す</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>「まばたき」の行に菱形が3個あることを確認します。25f 付近に戻り、Space で再生します。</li>
+<li>閉じている時間を延ばすには、37f のキーを 40f へずらし、36f に値 1 のキーを追加します。33〜36f は閉じた状態が続きます。</li>
+</ol>
+<p><strong>もう一度まばたきさせるには</strong>、一連のキーを囲んで <strong><span class="shortcut">⌘C</span></strong>、60f に移動して <strong><span class="shortcut">⌘V</span></strong> を押します。手順3の形なら 60・63・67f、手順4の形なら 60・63・66・70f にキーが入ります。</p>
+<figure class="blink-figure" id="blink-graph" aria-labelledby="blink-title">
+  <figcaption id="blink-title">まばたきの強さとフレーム</figcaption>
+  <!-- 変更できる箇所は図の説明です。座標は下のスクリプトと合わせてください。
+       表示に時間がかかっても手順を読めるよう、基本の折れ線は最初から描いておきます。 -->
+  <svg viewBox="0 0 720 212" role="img" aria-labelledby="blink-description">
+    <title id="blink-description">30f で目を開き、33f で閉じ、37f で開きます。菱形は登録したキーです。</title>
+    <defs>
+      <path id="diamond" d="M0 -9 L9 0 0 9 -9 0Z" fill="#ffb54c" stroke="#202832" stroke-width="2"/>
+    </defs>
+    <g fill="none" stroke="#516171">
+      <path d="M60 36H660M60 96H660M60 156H660"/>
+      <path d="M60 20V166M120 20V166M180 20V166M240 20V166M300 20V166M360 20V166M420 20V166M480 20V166M540 20V166M600 20V166M660 20V166" opacity=".65"/>
+    </g>
+    <text x="22" y="43">1</text><text x="22" y="163">0</text>
+    <text x="60" y="196">30f</text><text x="240" y="196">33f</text>
+    <text id="third-label" x="480" y="196">37f</text><text x="660" y="196">40f</text>
+    <path id="blink-line" d="M60 156L240 36L480 156H660" stroke="#ffb54c" stroke-width="4" fill="none"/>
+    <use href="#diamond" x="60" y="156"/><use href="#diamond" x="240" y="36"/>
+    <use href="#diamond" id="hold-key" x="420" y="36" visibility="hidden"/>
+    <use href="#diamond" id="open-key" x="480" y="156"/>
+    <g id="playhead" visibility="hidden">
+      <path d="M0 10V166" stroke="#ff6976" stroke-width="3"/>
+      <circle id="weight" r="13" fill="none" stroke="#fff" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="blink-controls" hidden>
+    <label>フレーム<input id="frame" type="range" min="30" max="40" step="1" value="35"></label>
+    <label><input id="hold" type="checkbox">36f まで閉じておく</label>
+    <output for="frame hold" id="readout"></output>
+  </div>
+</figure>
+<p>菱形が登録したキーです。35f では、通常のまばたきは値 0.50 で目を開く途中です。36f まで閉じておくと、同じ 35f でも値 1 のままです。<a href="#partial-save">このまばたきだけを保存する手順へ</a></p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="timeline">
+<h2>キーの時刻を変える</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">操作</th>
+<th scope="col">手順と効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>狙ったコマを探す</td>
+<td>上の時間目盛りをクリックまたはドラッグ。1コマずつなら ←／→ またはコンマ／ピリオド。先頭は Home、終端は End</td>
+</tr>
+<tr>
+<td>次の登録位置へ進む</td>
+<td>タイムラインの前／次ボタン、または ⇧＋←／→。↑／↓ で行を移動</td>
+</tr>
+<tr>
+<td>登録した値を読む</td>
+<td>菱形にポインタを重ねる。同じコマにモーフキーが重なっているときも、個々の値を確認できる</td>
+</tr>
+<tr>
+<td>近くのキーをまとめて選ぶ</td>
+<td>空白からドラッグして囲む。菱形を ⌘ または ⇧ を押しながらクリックして追加選択</td>
+</tr>
+<tr>
+<td>音に動きを合わせる</td>
+<td><span class="shortcut">⌥⌘W</span> で音声を開き、見出しの「音声波形」を ON にする。音の立ち上がりを目印にキーを移動</td>
+</tr>
+<tr>
+<td>短い区間を繰り返し確認する</td>
+<td>リピートボタンの横の矢印から「リピート範囲」を開き、開始と終了を入力して「リピート再生」を ON にする</td>
+</tr>
+<tr>
+<td>1行を丸ごと選ぶ</td>
+<td>左の<strong>行名</strong>を ⇧＋クリック。画面外や範囲指定外も含め、その行の全キーに選択が切り替わる</td>
+</tr>
+<tr>
+<td>時刻で選ぶ</td>
+<td>「現フレーム全キー」、または開始・終了を入力して「範囲選択」。ボーンはチェックして展開した行が対象。表示・IK の行も確認する</td>
+</tr>
+<tr>
+<td>選んだ動きを遅らせる</td>
+<td>菱形を右へドラッグ。左へ動かすと早まる。細かい操作は右上の倍率で拡大</td>
+</tr>
+<tr>
+<td>繰り返す</td>
+<td><span class="shortcut">⌘C</span> → 貼り付け先へ移動 → 同じ編集モードで <span class="shortcut">⌘V</span>。コピーした最初のキーが現在位置に来る</td>
+</tr>
+<tr>
+<td>選択キーを消す</td>
+<td>Delete。取り消しは <span class="shortcut">⌘Z</span>、やり直しは <span class="shortcut">⇧⌘Z</span></td>
+</tr>
+<tr>
+<td>現在の位置に1コマ空ける／詰める</td>
+<td><span class="shortcut">⇧⌘I</span> で挿入、<span class="shortcut">⇧⌘D</span> で削除。タイムライン見出しの ＋／− でも操作できる</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一つの動きだけを遅らせるなら、そのキーを選んでドラッグします。</strong> 1フレーム挿入すると現在位置以降のキーが1コマ後ろへ移ります。1フレーム削除すると現在位置のキーが消え、それより後のキーが1コマ前へ詰まります。</p>
+<p>挿入・削除は、ボーン／モーフ編集では選択モデルのボーン・モーフ・表示と IK に及びます。カメラ編集では選択中のカメラとシーン共通の照明・影・HQ キーに作用します。DoF の光学・焦点キーは動きません。</p>
+<p>貼り付け先ですでに同じ対象のキーがある場合は置き換わることがあります。操作後に前後のコマも確認し、意図と違えば <span class="shortcut">⌘Z</span> で戻します。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="bones">
+<h2>ボーンで姿勢を直す</h2>
+<p><strong><span class="shortcut">⌘1</span></strong> でボーン編集を開きます。たとえば腕が一瞬だけ服に入る場合は、そのコマの前後から確認します。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/02-bone-gizmo.png">上半身を選んだ画面例</a></p>
+<ol>
+<li>問題のコマで停止し、左の検索欄で「左腕」「左ひじ」などを探して選びます。「PMXボーン」を表示している場合は、3D 画面でも選べます。</li>
+<li>画面上の色付きの輪をドラッグして回転、矢印をドラッグして移動します。<strong>赤は X、緑は Y、青は Z</strong> です。モデル側で許可された操作だけが使えます。</li>
+<li>腕の向きに沿って動かすにはローカル、画面内の空間を基準にそろえるにはグローバルを選びます。数値で直す場合は「編集詳細を表示」を開き、「移動」「回転°」に入力します。</li>
+<li>「キー登録」を押し、前後のキーまで再生します。手前から腕が動きすぎる場合は、いったん <span class="shortcut">⌘Z</span> で戻します。修正したい区間の両端に先に元の姿勢を登録し、間のコマを直すと、変化する範囲を絞れます。</li>
+</ol>
+<p><strong>小さく動かす</strong>　画面右下の XYZ パネルは上段が回転、下段が移動です。アイコンを上へドラッグすると正方向、下へドラッグすると負方向です。⇧ を押している間は変化量が通常の 1/10 になります。</p>
+<p><strong>複数を一緒に動かす</strong>　左のボーン一覧で ⌘＋クリックすると追加・解除、⇧＋クリックすると範囲選択できます。複数選択時の数値は各ボーンへの変化量です。肩と腕など親子を同時に回すと、子には親の回転も加わります。</p>
+<p><strong>「初期値」を押す前に</strong>　登録済みのキーを選択していると、そのキーの移動量や回転が初期値に戻ります。キーを選択していない場合は、現在のボーンのプレビューだけが初期値に戻り、「キー登録」で確定します。</p>
+<h3 id="mirror">左右反転</h3>
+<table class="stacked">
+<thead>
+<tr>
+<th scope="col">元にするもの</th>
+<th scope="col">操作</th>
+<th scope="col">確定のタイミング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="元にするもの">登録済みの動き</td>
+<td data-label="操作">基本モーションのボーンキーを選ぶ → <span class="shortcut">⌘C</span> → 貼り付け先へ移動 → 編集 →「ボーンキーを反転貼り付け」</td>
+<td data-label="確定のタイミング">貼り付けた時点でキーが入る</td>
+</tr>
+<tr>
+<td data-label="元にするもの">現在のポーズ</td>
+<td data-label="操作">対象ボーンを選ぶ → 編集 →「選択ボーンのポーズを左右反転」</td>
+<td data-label="確定のタイミング">反転先を見て「キー登録」。やめるときは「編集取消」</td>
+</tr>
+</tbody>
+</table>
+<p>「左腕」と「右腕」のように名前の先頭が「左」「右」の組を入れ替えます。それ以外は同名のボーンに対して反転します。反転貼り付けが使えない場合は、追加レイヤーや表示・IK のキーを選択から外し、反対側のボーン名を確認してください。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="fingers">
+<h2>指を動かす</h2>
+<h3 id="grip">スライダーで手を握る</h3>
+<ol>
+<li><strong>編集 → 指操作…</strong> を開きます。左右の手を確認し、「握り」「指開き」「親指曲げ」を調整します。0 は操作開始時の姿勢です。</li>
+<li>動かない関節や逆向きに曲がる指は「対応設定」で確認します。自動判定できない関節は、ボーン、軸、角度を合わせます。</li>
+<li>姿勢を残すには「登録」を押します。「設定を保存」は指の対応関係をモデルごとに記録します。設定を保存する前に、未登録の姿勢を登録またはキャンセルしてください。</li>
+</ol>
+<h3 id="pose">VPD のポーズを使う</h3>
+<ol>
+<li><strong>編集 → 指ポーズ… → 取り込む → VPDを取り込む…</strong> でポーズファイルを選びます。</li>
+<li>一覧でポーズを選び、「適用先」を左手・右手・両手・選択ボーンから選びます。</li>
+<li>「適用率」を指定して「ポーズを適用」を押します。100% は取り込んだ姿勢、0% は適用前の姿勢です。握りが強ければ登録前に 50% などへ下げます。</li>
+<li>手の形を確認して「登録」を押します。画像を選ぶだけでは姿勢は変わりません。</li>
+</ol>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="layers">
+<h2>元の動きに修正を重ねる</h2>
+<p>踊りの途中で手の高さだけを直したいときは、そのボーンに追加レイヤーを作ります。元の動きと修正を切り替えて比べられます。</p>
+<ol>
+<li><strong><span class="shortcut">⌘1</span></strong> でボーンを選び、「レイヤー」→「追加」を押します。「編集先」が追加したレイヤーになっていることを確認します。</li>
+<li>まず重みを 100% にして姿勢を調整し、「キー登録」を押します。「ミュート」で修正の有無を比較します。</li>
+<li>効きすぎる場合は「重み」を下げて「適用」を押します。ミュート中や重みが 0% のときも、「数値欄でレイヤー値を編集」を選べばレイヤー自体の値を入力できます。</li>
+<li>一部分だけ効かせるときは「重みアニメーション」を開き、各コマで重みを入力して「現在のモデル内フレームへ登録／更新」を押します。</li>
+</ol>
+<table class="short-values">
+<thead>
+<tr>
+<th scope="col" style="text-align:right">モデル内の位置</th>
+<th scope="col" style="text-align:right">重み</th>
+<th scope="col">「線形」を使った場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">60f</td>
+<td style="text-align:right">0%</td>
+<td>ここから修正を効かせ始める</td>
+</tr>
+<tr>
+<td style="text-align:right">75f</td>
+<td style="text-align:right">100%</td>
+<td>修正をすべて反映する</td>
+</tr>
+<tr>
+<td style="text-align:right">90f</td>
+<td style="text-align:right">0%</td>
+<td>元の踊りに戻る</td>
+</tr>
+</tbody>
+</table>
+<p>「保持」を選ぶと次の重みキーまで同じ強さが続きます。重みキーがある場合はその値を使い、上の固定の重みとは掛け合わせません。最初と最後のキーの外側では、それぞれ端の重みが続きます。</p>
+<p>「ソロ」は同じボーンの追加レイヤーを絞り込む操作で、基本モーションは残ります。上下の矢印で合成順を変えられます。<strong>後から重みや順番を直すには、プロジェクトも保存してください。</strong></p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="ik">
+<h2>モデルの表示と関節の動きを切り替える</h2>
+<h3 id="visibility">登場と退場を作る</h3>
+<ol>
+<li>モデルを選び、<strong>編集 → 表示・IK…</strong> を開きます。</li>
+<li>0f で「PMX表示」を OFF にして「登録」、60f で ON にして「登録」します。Offset が 0 なら、開始から2秒後に登場します。</li>
+<li>退場させるコマで OFF を登録します。登場時刻を動かすときは、ボーンタイムラインで表示・IK のキーを移動します。</li>
+</ol>
+<p>シーン一覧の目のアイコンはモデル自体の表示を許可するスイッチです。登場させたいモデルでは目のアイコンを ON にしておきます。</p>
+<h3 id="feet">足の IK を切り替える</h3>
+<p>IK は、足先などの位置に合わせて途中の関節を曲げる仕組みです。「表示・IK…」で対象の IK を切り替え、プレビューを見て「登録」します。登録前にやめるときは「キャンセル」、登録後に戻すときは <span class="shortcut">⌘Z</span> を使います。</p>
+<p><strong>PMX 表示と IK は同じキーに記録されます。</strong> 片方の時刻だけを変えたいときは、移動先で両方の状態を確認して登録します。キーごと移動・削除すると両方に作用します。</p>
+<h3 id="physics">物理の切り替えを VMD に残す</h3>
+<p>髪や服の物理を一部の区間だけ切りたいときは、物理対象のボーンを選択し、編集詳細の「VMD物理」で開始位置に OFF、再開位置に ON を登録します。ボーン行のメニューからも「VMDキーをOFF」「VMDキーをON」を選べます。手動の物理スイッチや作品全体の物理設定も再生結果に影響するので、区間の手前から再生して確認します。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="contact">
+<h2>腕のめり込みと足滑りを直す</h2>
+<p>どちらも、再生を止め、対象モデルを選び、未登録の編集を片付けてから使います。まず問題が見える短い区間に絞ります。1回に指定できる範囲は両端を含めて最大 1,800f です。</p>
+<h3 id="arm">腕と衣装の接触補正</h3>
+<ol>
+<li><strong>編集 → 腕と衣装の接触補正…</strong> で左右の腕と、モデル内の開始・終了フレームを選びます。</li>
+<li>「衣装の基準ボーン」に衣装と一緒に動くボーンを指定します。初期値は「下半身」です。衣装のふくらみを覆うように、丸い端を持つ筒の中心・半径・半長を設定します。半長を 0 にすると球になります。</li>
+<li>「余白」「最大変位」「最大角度」「強さ」を調整して「補正候補を生成」を押します。めり込みの深さ、発生コマ数、手首が元の位置からどれだけ動くかを見比べます。</li>
+<li>「補正レイヤーを適用」で腕・ひじ・手首の補正が加わります。袖との隙間と手先の動きを再生して確認します。動きすぎた場合は <span class="shortcut">⌘Z</span> で戻し、強さを下げて再生成します。</li>
+</ol>
+<h3 id="foot-contact">足の接地補正（実験的）</h3>
+<ol>
+<li><strong>編集 → 足の接地補正（実験的）…</strong> で左右の足とモデル内の範囲を指定します。標準的な足 IK と水平な床を想定した機能です。対象区間の足 IK は ON にします。</li>
+<li>「床の高さ（world Y）」「足首から靴底まで」「接触点の前後（足local Z）」を靴と床に合わせ、「強さ」を 0〜1 で入力します。</li>
+<li>「接地区間を提案」→「提案区間を選択」で足を固定する区間を選ぶか、手動で開始・終了を指定します。足を上げるコマまで含めないようにします。</li>
+<li>「補正候補を生成」で補正後に残るずれを確認し、「補正レイヤーを追加／再生成」を押します。着地直前と離れる直後も再生し、膝が跳ねたり、つま先が床に入ったりしないかを確認します。</li>
+</ol>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="morph">
+<h2>表情を編集する</h2>
+<p><strong><span class="shortcut">⌘2</span></strong> で「まゆ」「目」「口」「その他」からモーフを選びます。モーフは、笑顔や口の形など、モデルに用意された変化の強さを表します。付けられる表情や名前はモデルによって異なります。</p>
+<table class="stacked">
+<thead>
+<tr>
+<th scope="col">編集する場所</th>
+<th scope="col">値の変え方</th>
+<th scope="col">キーとして残す操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="編集する場所">左のモーフ編集欄</td>
+<td data-label="値の変え方">スライダーまたは数値欄</td>
+<td data-label="キーとして残す操作">「キー登録」または K。数値欄で Return を押しても登録</td>
+</tr>
+<tr>
+<td data-label="編集する場所">顔アイコンの「モーフ操作ウインドウ」</td>
+<td data-label="値の変え方">グループや検索で絞り、複数の表情を見比べる</td>
+<td data-label="キーとして残す操作"><strong>各行の「登録」</strong>。このウインドウの数値欄では Return は入力の確定まで</td>
+</tr>
+<tr>
+<td data-label="編集する場所">タイムラインの値グラフ</td>
+<td data-label="値の変え方">菱形を横へドラッグして時刻、縦へドラッグして強さを調整</td>
+<td data-label="キーとして残す操作">ドラッグを離すと確定。値の領域を修飾キーなしで左ダブルクリックすると、その行・位置に登録または更新</td>
+</tr>
+</tbody>
+</table>
+<figure class="guide-figure"><a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/07-morph-controls.png"><img src="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/07-morph-controls.png" width="350" height="460" alt="目のモーフ操作ウインドウ。まばたきや笑いの各行で数値欄の右に登録ボタンがある" loading="lazy" decoding="async"></a><figcaption>複数のモーフを操作するときは、各行の右側で登録します。</figcaption></figure>
+<p>「モーフ操作ウインドウ」はボーンやカメラを編集中でも開けます。笑顔とまばたきを同時に変えたら、それぞれの行で登録します。<strong>スライダーは 0〜1</strong> ですが、数値欄では負の値や 1 を超える値も入力できます。表情が崩れたら、まず数値を確認します。</p>
+<p>左のチェックはタイムラインに表示する行を選びます。チェックを外してもキーは残ります。「表示中を縦選択」は、範囲指定中ならその区間、指定がなければ現在のコマで、表示しているモーフのキーをまとめて選びます。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/06-morph-timeline.png">値グラフの画面例</a></p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="adjust">
+<h2>選んだキーの値をまとめて直す</h2>
+<p><strong>時刻はそのままで、動きの大きさを変えたい</strong>ときに使います。ボーンは位置・角度の X／Y／Z ごと、モーフは大きさを補正できます。</p>
+<ol>
+<li>タイムラインで変更したい<strong>登録済みの菱形</strong>を選びます。複数行をまとめて選べます。</li>
+<li><strong>編集 → 選択ボーンキーを一括補正…</strong> または <strong>編集 → 選択モーフキーを一括補正…</strong> を開き、モデル名、キー数、フレーム範囲を確認します。</li>
+<li>「補正の強さ」で「一定」または「中央を強く」を選び、係数と補正値を入れます。計算は <strong>元の値 × 係数 ＋ 補正値</strong> です。変更しない欄は係数 1、補正値 0 のままにします。</li>
+<li>変更件数を確認します。モーフでは補正後の最小・最大値と 0〜1 を外れる件数も見てから「適用」を押します。一括補正は <span class="shortcut">⌘Z</span> でまとめて戻せます。</li>
+</ol>
+<table class="stacked">
+<thead>
+<tr>
+<th scope="col">例</th>
+<th scope="col">設定</th>
+<th scope="col">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="例">笑顔を全体に2割弱める</td>
+<td data-label="設定">一定、係数 0.8、補正値 0</td>
+<td data-label="結果">1.0 は 0.8 に、0.5 は 0.4 になる</td>
+</tr>
+<tr>
+<td data-label="例">腕の X 回転を一律に 5 度減らす</td>
+<td data-label="設定">一定、角度 X の係数 1、補正値 −5</td>
+<td data-label="結果">20 度は 15 度になる。ほかの軸の欄はそのまま</td>
+</tr>
+<tr>
+<td data-label="例">途中だけ笑顔を強める</td>
+<td data-label="設定">30・45・60f の3キーを選択。中央を強く、中央 45f、係数 1、補正値 0.2</td>
+<td data-label="結果">30f と 60f は元のまま。45f の 0.6 は 0.8 になる</td>
+</tr>
+</tbody>
+</table>
+<p>「中央を強く」は区間内の各トラックの両端を保ち、中央に近いキーほど強く補正します。<strong>中央に新しいキーは作りません。</strong> 端の2個しかない場合は、先に内側のキーを登録してください。ボーンの補正対象は基本モーションや追加レイヤーに記録された値です。IK や物理を適用した後の姿勢は再生して確認します。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="auto-blink">
+<h2>まばたきを自動で入れる</h2>
+<ol>
+<li><strong>編集 → ランダムまばたきを生成…</strong> を開き、「目」にある閉眼用の頂点モーフを選びます。「閉じ具合」を調整し、「閉眼を確認」で両目を確認します。</li>
+<li>モデル内の開始・終了、まばたきの最小・最大間隔、閉じる・維持・開くコマ数を指定します。ウィンクなど残したい表情があれば「保護する表情」も確認します。</li>
+<li>「生成」を押します。この時点では候補です。「比較」で、目を閉じるコマの画像を生成前と生成後で見比べます。配置を変えるには乱数を「再抽選」して「再生成」します。</li>
+<li>「適用」で通常のモーフキーになります。候補が 0 件のときは、既存の表情と重ならずに入れられる長さがあるかを確認します。</li>
+</ol>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="lip-sync">
+<h2>音声に口の動きを合わせる</h2>
+<p><strong>編集 → 口パクを生成…</strong> で、母音ごとの区間から「あ・い・う・え・お」のモーフキーを作ります。音声からの自動推定は実験段階です。短い一節なら手入力で試せます。</p>
+<h3 id="vowels">手入力で一節を作る</h3>
+<ol>
+<li><strong><span class="shortcut">⌥⌘W</span></strong> で WAV または M4A を開き、対象モデルを選んで口パクの画面で「原音を設定」を押します。</li>
+<li>「口形」で5母音に、それぞれ異なる「口」グループの頂点モーフを割り当てます。既存の口の動きを残す場合は「既存キー」を「保護」にします。</li>
+<li>「母音区間」→「区間を追加」で母音と開始・終了を入力します。ここは <strong>原音の先頭からの秒数</strong> です。たとえば 1.0〜1.3 秒に「あ」と歌っていれば、その区間に「あ」を指定します。</li>
+<li>区間ごとに「試聴」して、時刻と母音を直し、「確認」欄にチェックを入れます。修正後はもう一度確認します。</li>
+<li>「下書きの口形を見る」で口の形を確かめます。全区間を確認したら「候補を生成」→「適用」でモーフキーにします。口が大きすぎるときは「口の大きさ」、音より遅れるときは「開き始め」を調整して試します。</li>
+</ol>
+<p>「下書きを保存」は編集途中の区間や設定をプロジェクトに残す操作です。「範囲を置換」は生成範囲内の対象5母音の既存キーを置き換えるため、先にプロジェクトを別名保存しておくと安心です。</p>
+<h3 id="lyrics">歌詞と音声から候補を作る</h3>
+<p>「解析設定」でローカルの MFA 3.4.3 と日本語 MFA モデルを指定します。歌詞が分かっていれば手順2から始められます。解析ツールがない場合は、上の手入力や「下書き読込…」が使えます。</p>
+<ol>
+<li>音声から歌詞の候補を作る場合は「① 音声から仮生成」を使います。追加で whisper.cpp の実行ファイルと多言語モデルが必要です。「自動候補を歌詞・読み欄へコピー」で取り込みます。</li>
+<li>「歌唱読み」に、実際に歌っている発音をかなで1フレーズずつ入力し、「② 歌詞・読みで再解析」を押します。</li>
+<li>現在の区間と候補、置き換わる範囲を見比べて「補正候補を下書きへ反映」を押します。未推定の部分は再解析するか「未推定領域を適用対象から除外」で元の動きを残します。</li>
+<li>手入力と同じく、全区間を試聴・確認してから「候補を生成」→「適用」と進みます。</li>
+</ol>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="gaze">
+<h2>目線をカメラに向ける</h2>
+<p><strong>編集 → カメラ目線のキーを生成（実験的）…</strong> を使います。カメラの構図が決まってから行うと、目線を合わせやすくなります。</p>
+<blockquote>
+<p><strong>「両目キーを生成して登録」は解析が終わると自動で登録します。</strong> 「要調整」の区間も含まれます。結果を戻すには <span class="shortcut">⌘Z</span> を1回押します。</p>
+</blockquote>
+<ol>
+<li>使うカメラの VMD を読み込み、目線を変えるモデルを選びます。モデルを表示し、Motion を ON にして再生を止めます。</li>
+<li>「基準」で両目・左目・右目・頭のボーンの対応を確認します。まばたきも使う場合は「閉眼モーフ」を指定し、「閉眼を確認」で目が閉じるのを見てから確認済みにします。</li>
+<li>まずは PMX 初期値で試します。目線がずれる場合は、VMD カメラで見ながら手動で両目を合わせ、ボーン編集でそのコマに両目キーを登録します。同じ位置で「基準」→「現在フレームを登録」→「基準プレビュー」と進みます。軸を手動で変えたら、正面・左右・上下のプレビューを見て「視線軸を確認済み」にチェックを入れます。</li>
+<li>「生成」でモデル内の開始・終了を指定します。手で作った両目キーを残すには「保持キー」にフレーム番号をカンマ区切りで入れます。「両目キーを生成して登録」を押します。</li>
+<li>「要調整」の区間と、カメラが切り替わる前後を再生します。生成時は物理を使わないため、物理 ON の再生でも目線を確認します。</li>
+</ol>
+<p><strong>顔のアップで寄り目が気になる場合</strong>は、手動で基準を登録してから「調整」→「近接補正」で「画面の奥を見る」を試します。モデルの大きさに合わせて「1mのシーン単位」を入力します。両目を一緒に動かすモデルでは、左右の視線が十分に開かないことがあります。</p>
+<p><strong>登録済みの視線を少しだけ直す場合</strong>は「一括校正」で範囲と補正角を指定します。モデル本人から見て左・上がプラス、右・下がマイナスです。「基準キーを保護」を確認し、「比較を作成」で見比べてから「両目キーへ一括適用」を押します。対象は基本モーションの両目キーで、対象ボーンに追加レイヤーがある場合は使えません。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="camera">
+<h2>カメラの構図を作る</h2>
+<p><strong><span class="shortcut">⌘3</span></strong> でカメラ編集を開きます。「カメラ1」「カメラ2」はそれぞれ独立したカメラです。<strong>選択中のカメラが、読み込み・登録・再生・VMD 保存・動画出力の対象</strong>になります。</p>
+<p>元の構図を残して別案を作るなら、カメラ1に元の VMD を読み込み、カメラ2に切り替えて作業します。カメラ2に同じ VMD を読み込んでから一部を直すこともできます。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/05-camera-controls.png">カメラ編集の画面例</a></p>
+<h3 id="zoom">2秒かけて全身から顔へ寄る</h3>
+<ol>
+<li>0f に移動して全身が入る構図を作り、「キー登録」を押します。</li>
+<li>60f へ移動します。「注視点」を顔の高さへ動かし、ホイールで距離を詰めます。構図が決まったら「キー登録」、すでにキーがあれば「キー更新」を押します。</li>
+<li>「VMDカメラで表示」を ON にし、0f に戻って再生します。途中で顔が画面から出る場合は、30f 付近で注視点を調整し、もう一つキーを入れます。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th scope="col">操作</th>
+<th scope="col">変わるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左ドラッグ／Control＋左ドラッグ</td>
+<td>カメラの向き／画面の傾き（Z 回転）</td>
+</tr>
+<tr>
+<td>右ドラッグ、または ⇧＋左ドラッグ</td>
+<td>注視点の位置。顔を画面の中央へ持ってくるときに使う</td>
+</tr>
+<tr>
+<td>ホイール</td>
+<td>カメラと注視点の距離</td>
+</tr>
+<tr>
+<td>右下の XYZ パネル</td>
+<td>上段は回転、下段は注視点の位置。⇧ 併用で微調整</td>
+</tr>
+<tr>
+<td>「画角」「投影」</td>
+<td>画面に入る範囲や遠近感。「正投影」では距離による大きさの差がなくなる</td>
+</tr>
+<tr>
+<td>「表示枠」</td>
+<td>画面の縦横比。動画の出力解像度は書き出し時に別途指定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ポーズの裏側を見たいだけなら</strong>、ボーン／モーフ編集で停止中に視点を動かします。カメラキーは変わりません。時刻を指定し直すか再生を始めると、VMD カメラの構図に戻ります。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="curves">
+<h2>動き出しと止まり方を整える</h2>
+<p>補間曲線で、二つのキーの間をどんな速さで進むかを決めます。横軸は経過時間、縦軸は変化の進み具合です。たとえば上のカメラ移動で、最初と最後だけゆっくり寄る動きを作ってみます。</p>
+<ol>
+<li>0f と 60f の2キーだけなら、<strong>終点側の 60f のキー</strong>を選びます。30f にキーを追加した場合は 0〜30f と 30〜60f に分かれるので、それぞれの終点を選びます。</li>
+<li><strong><span class="shortcut">⌥⌘I</span></strong> で補間曲線ウインドウを開くか、タイムライン見出しの曲線アイコンを ON にします。</li>
+<li>寄る速さだけを変えるなら「距離」を選びます。ボーンは移動 X／Y／Z と回転 R、カメラはさらに距離と画角を選べます。<strong>ALL で編集すると全チャンネルに反映されます。</strong></li>
+<li>P1 を左下寄りで下辺に近づけ、P2 を右上寄りで上辺に近づけて、緩い S 字にします。タイムライン内では制御点を 0〜127 の数値でも入力できます。Return で確定、Esc で入力を取り消します。</li>
+<li>前後を再生します。「線形に戻す」で一定の割合に戻せます。同じ進み方を別の区間に使うときは、補間欄の「コピー」「貼り付け」を使います。</li>
+</ol>
+<figure class="guide-figure"><a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/03-interpolation-window.png"><img src="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/03-interpolation-window.png" width="310" height="396" alt="カメラ回転 R の補間例。水色の点が制御点で、黄色の S 字が回転の進み具合を表す" loading="lazy" decoding="async"></a><figcaption>曲線上の制御点を動かして、回転の進み方を調整します。</figcaption></figure>
+<p>図は回転 R を選んだ例です。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/04-camera-interpolation-timeline.png">タイムライン内での表示例</a>も参考にしてください。先頭キーには手前の区間がありません。カメラの1コマ間隔はカット扱いで、補間は編集できません。モーフは値グラフ上で中間のキーを足して変化を整えます。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="save">
+<h2>編集した動きを保存する</h2>
+<p><strong>作業を続けるための保存は <span class="shortcut">⌘S</span>、別の作品やアプリで使う動きの保存は <span class="shortcut">⇧⌘S</span></strong> です。レイヤーや生成設定を使ったら、先にプロジェクトを残します。</p>
+<table>
+<thead>
+<tr>
+<th scope="col">残したいもの</th>
+<th scope="col">保存方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>モデル、素材、両カメラ、追加レイヤーや重み、口パクの下書きなど</td>
+<td><span class="shortcut">⌘S</span> でプロジェクト（<code>.vmdviewer</code>）を保存。別名保存は <span class="shortcut">⌥⌘S</span></td>
+</tr>
+<tr>
+<td>1体のボーン・モーフ・表示と IK</td>
+<td>対象モデルを選び、<span class="shortcut">⌘1</span> または <span class="shortcut">⌘2</span> → <span class="shortcut">⇧⌘S</span>。保存画面でボーンとモーフを選び、「表示・IKキーを含める」を確認</td>
+</tr>
+<tr>
+<td>選択中のカメラと VMD の照明・セルフシャドウ</td>
+<td><span class="shortcut">⌘3</span> → カメラ1／2を選択 → <span class="shortcut">⇧⌘S</span>。「カメラ」「照明」「セルフシャドウ」から必要な項目を選択</td>
+</tr>
+<tr>
+<td>被写界深度（DoF）や VvfM のワールド・照明の設定キー</td>
+<td>ファイル →「DoF・ワールド・照明キーを保存…」で <code>.dofvmd</code>。静的な設定や HQ エフェクトはプロジェクトにも保存</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partial-save">目の表情だけを切り出す例</h3>
+<ol>
+<li>対象モデルを選び、<span class="shortcut">⌘2</span> に切り替えます。未登録の値を確認し、<strong>ファイル → VMDを別名で保存…</strong>（<span class="shortcut">⇧⌘S</span>）を開きます。</li>
+<li>保存画面で「ボーン」と「モーフ」をそれぞれ「全解除」し、「表示・IKキーを含める」を外します。</li>
+<li>「モーフ」→「目」を開き、必要な表情だけにチェックを入れます。検索欄に名前を入れて絞り込めます。タイムラインで選んでいた菱形だけが保存対象になるわけではないので、ここでチェックを見直します。</li>
+<li>全区間なら「全てのキーフレーム」、練習のまばたきだけなら「範囲指定」で開始 30、終了 37 を入力します。閉じる時間を延ばした例では終了を 40 にします。元と違う名前で保存します。</li>
+<li>確認用のプロジェクトで同じ PMX を開き、Offset と現在位置を 0 にして保存した VMD を読み込みます。30f からまばたきが入り、ほかのボーンや表情が含まれていないことを確認します。</li>
+</ol>
+<p><strong>範囲保存は両端を含み、元のフレーム番号を保ちます。</strong> 30〜37f を保存すると、30f のキーは 30f のままです。区間の両端にキーは自動で足されません。途中の姿勢から始めたいときは、保存前に境界の姿勢をキー登録してください。範囲内に対象キーが一つもないと保存できません。</p>
+<p><strong>追加レイヤーは合成されます。</strong> 標準 VMD には、合成したボーンの動きが通常のキーとして入ります。レイヤーの分け方や重みの編集情報はプロジェクトに残ります。物理で揺れた結果をボーンキーへ焼き込む処理は行いません。</p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="help">
+<h2>困ったとき</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">症状</th>
+<th scope="col">確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ボタンが押せない</td>
+<td>停止し、モデルの鍵を解除して Motion を ON にする。読み込みや表示更新が終わるまで待ち、未登録のボーン・モーフ・表示・IK を確認する</td>
+</tr>
+<tr>
+<td>別のコマへ移動したら姿勢が戻った</td>
+<td>値を変えたコマで「キー登録」を押し、菱形ができたことを確かめる。レイヤーの編集先、ミュート、重みも確認する</td>
+</tr>
+<tr>
+<td>キーの時刻が音と合わない</td>
+<td>モデルの Offset と作品全体のフレームを確認する。口パクの入力は秒、タイムラインは 30f で1秒</td>
+</tr>
+<tr>
+<td>補正しても変化がない</td>
+<td>「中央を強く」では両端の間に選択したキーが必要。レイヤーの合成姿勢を直接直すときは有効な重みを 100% にする</td>
+</tr>
+<tr>
+<td>まばたきや口パクが保存されない</td>
+<td>候補に「適用」を押したか、モーフの保存対象と範囲が合っているかを確認する</td>
+</tr>
+<tr>
+<td>保存が中断された</td>
+<td>通知の理由を読み「OK」で閉じる。ボーンは「キー登録」か「編集取消」、表示・IK は「登録」か「キャンセル」で解決し、再度保存する</td>
+</tr>
+<tr>
+<td>カメラしか保存できない</td>
+<td><span class="shortcut">⌘1</span> または <span class="shortcut">⌘2</span> に戻り、対象モデルを選び直して <span class="shortcut">⇧⌘S</span> を押す</td>
+</tr>
+<tr>
+<td>キー操作が文字入力になる</td>
+<td>入力欄を確定してフォーカスを外す。目的のボタンや「編集」メニューからも操作できる</td>
+</tr>
+</tbody>
+</table>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+<section class="guide-next">
+  <h2>関連ガイド</h2>
+  <p><a href="getting-started.html">VvfMの導入と素材の準備</a>　<a href="video-export.html">動画ファイルを書き出す</a></p>
+  <p><a href="https://github.com/opopoposiop/VvfM/blob/main/VMD_EDITING.md">VMD編集ツールの使い方（Markdown版）</a>　<a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md#codexとモーションを編集する">Codexとモーションを編集する</a>　<a href="https://github.com/opopoposiop/VvfM/blob/main/FAQ.md">よくある質問</a></p>
+</section>
+  </article>
+</div>
+</main>
+<footer class="wrap"><nav class="social-links" aria-label="作者のSNSと投稿動画" style="display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0"><a href="https://x.com/opoposio1" style="display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#1d1d1f;font-size:14px"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WDwvdGl0bGU+PHBhdGggZD0iTTE0LjIzNCAxMC4xNjIgMjIuOTc3IDBoLTIuMDcybC03LjU5MSA4LjgyNEw3LjI1MSAwSC4yNThsOS4xNjggMTMuMzQzTC4yNTggMjRIMi4zM2w4LjAxNi05LjMxOEwxNi43NDkgMjRoNi45OTN6bS0yLjgzNyAzLjI5OS0uOTI5LTEuMzI5TDMuMDc2IDEuNTZoMy4xODJsNS45NjUgOC41MzIuOTI5IDEuMzI5IDcuNzU0IDExLjA5aC0zLjE4MnoiLz48L3N2Zz4=" width="20" height="20" alt="" aria-hidden="true">X（@opoposio1）</a><a href="https://www.nicovideo.jp/user/617712/video" style="display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#1d1d1f;font-size:14px"><img src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+bmljb25pY288L3RpdGxlPjxwYXRoIGQ9Ik0uNDc4NyA3LjUzNHYxMi4xMjc5QTIuMDIxMyAyLjAyMTMgMCAwIDAgMi41IDIxLjY4MzJoMi4zODg4bDEuMzIzIDIuMDk0OGEuNDc3OC40Nzc4IDAgMCAwIC40MDQzLjIyMDUuNDc3OC40Nzc4IDAgMCAwIC40NDEtLjIyMDVsMS4zMjMtMi4wOTQ4aDYuOTgyOGwxLjMyMyAyLjA5NDhhLjQ3NzguNDc3OCAwIDAgMCAuNDQxLjIyMDVjLjE4MzggMCAuMzMwOC0uMDczNS40MDQzLS4yMjA1bDEuMzIzLTIuMDk0OGgyLjY0NjJhMi4wMjEzIDIuMDIxMyAwIDAgMCAyLjAyMTMtMi4wMjEzVjcuNTMzOWEyLjAyMTMgMi4wMjEzIDAgMCAwLTIuMDIxMy0xLjk4NDVoLTcuNjgxbDQuNDQ2OC00LjQ0NjlMMTcuMTYzNyAwbC01LjE0NTIgNS4xNDUyTDYuOCAwIDUuNjk3MyAxLjEwMjVsNC40MTAyIDQuNDEwMkgyLjUzNjdhMi4wMjEzIDIuMDIxMyAwIDAgMC0yLjA1OCAyLjA1OHoiLz48L3N2Zz4=" width="24" height="24" alt="" aria-hidden="true">ニコニコ動画の投稿一覧</a></nav><p><strong>VMD Viewer for Mac / VvfM</strong><br>Apple Silicon Mac向けMMD動画制作アプリ</p><div><a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md">マニュアル</a><a href="https://github.com/opopoposiop/VvfM/blob/main/CHANGELOG.md">更新履歴</a><a href="https://github.com/opopoposiop/VvfM/blob/main/LICENSING.md">ライセンス</a><a href="https://github.com/opopoposiop/VvfM/blob/main/Licenses/VMDViewer-EULA-ja.md">EULA</a></div><p class="small">このページは公開ドキュメントの案内です 配布物の条件は各リリースとライセンス文書をご確認ください</p></footer>
+</body></html>

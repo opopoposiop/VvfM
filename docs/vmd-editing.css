@@ -1,0 +1,97 @@
+/* このガイド専用の見た目です。見出しや余白はここで調整できます。
+   ほかのガイドの配置まで変わるため、共通の guide.css は上書きしません。 */
+.header [aria-current="page"] { color: #0066cc; font-weight: 650; }
+.editing-intro {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+  padding-block: 42px 66px;
+}
+.editing-intro .eyebrow { color: #0066cc; }
+.editing-intro h1 { font-size: clamp(36px, 4.8vw, 62px); }
+.editing-intro .lead { font-size: clamp(18px, 1.7vw, 22px); font-weight: 550; margin: 0 0 22px; }
+.editing-intro .guide-note { line-height: 1.8; margin: 20px 0 0; }
+.editing-intro .guide-figure { margin: 0; }
+.editing-intro img { box-shadow: 0 15px 40px #14223a26; }
+.editing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 15px; }
+.editing-actions .button { font-size: 16px; padding: 10px 22px; }
+.guide-toc { max-height: calc(100vh - 56px); overflow: auto; padding: 18px 22px; }
+.guide-toc strong { display: block; margin-bottom: 10px; }
+.guide-toc ul { margin: 0; list-style: none; padding: 0; }
+.guide-toc a { padding-block: 4px; }
+.guide-toc li:nth-child(4), .guide-toc li:nth-child(9), .guide-toc li:nth-child(14) {
+  border-top: 1px solid #d2d2d7;
+  margin-top: 9px;
+  padding-top: 9px;
+}
+.guide-content { overflow-wrap: anywhere; }
+.guide-content section:first-child { padding-top: 25px; }
+.guide-content h2 { line-height: 1.45; }
+.guide-content h3 { margin: 32px 0 14px; }
+.guide-content ol li::marker { color: #0066cc; font-weight: 650; }
+.guide-content .guide-figure a { display: block; width: fit-content; margin-inline: auto; }
+.guide-content .guide-figure figcaption { text-align: center; }
+.guide-content blockquote, .guide-content .attention {
+  margin: 22px 0;
+  border-left: 4px solid #0071e3;
+  background: #f0f7ff;
+  padding: 14px 20px;
+}
+.guide-content blockquote p { margin: 0; }
+.guide-content code { background: #f4f4f7; padding: 2px 4px; }
+.shortcut { white-space: nowrap; font-weight: 600; }
+.guide-content table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; line-height: 1.8; }
+.guide-content th, .guide-content td { padding: 12px 15px; text-align: left; vertical-align: top; border-bottom: 1px solid #d8dde4; }
+.guide-content th { background: #f5f5f7; }
+.guide-content td:first-child { font-weight: 600; min-width: 9em; }
+.guide-content .short-values td:first-child { min-width: auto; }
+.guide-content .to-contents { display: block; text-align: right; font-size: 14px; margin-top: 22px; }
+.guide-next p:last-child { margin-bottom: 0; }
+
+/* 図の色は変更できます。赤はアプリの現在位置と同じ意味です。
+   Codex用覚書　目盛りとキーは同じ横幅で配置し、スマートフォンでも端を切らないでください。 */
+.blink-figure { background: #202832; color: #fff; margin: 24px 0; padding: 22px 26px; border-radius: 16px; }
+.blink-figure figcaption { font-size: 17px; font-weight: 650; }
+.blink-figure svg { width: 100%; display: block; height: auto; margin-top: 10px; }
+.blink-figure text { font-size: 18px; fill: #e3ebf4; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.blink-figure [hidden] { display: none; }
+.blink-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 10px; }
+.blink-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.blink-controls label:first-child { flex: 1 1 230px; gap: 14px; }
+.blink-controls input { margin: 0; accent-color: #67b5ff; cursor: pointer; }
+.blink-controls input[type="range"] { min-width: 0; flex: 1; height: 36px; }
+.blink-controls input[type="checkbox"] { width: 18px; height: 18px; }
+.blink-controls input:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.blink-controls output { flex-basis: 100%; font-size: 15px; color: #ffe0ad; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .editing-intro { grid-template-columns: 1fr; padding-block: 24px 36px; }
+  .editing-intro .guide-figure { max-width: 630px; }
+  .guide-toc { max-height: none; overflow: visible; }
+  .guide-toc ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .guide-toc ul li:nth-child(n) { margin: 0; padding: 0; border: 0; }
+  .guide-toc a { padding-block: 9px; }
+}
+@media (max-width: 620px) {
+  .guide-toc { padding-inline: 14px; }
+  .guide-toc ul { column-gap: 10px; }
+  .guide-content th, .guide-content td { padding: 9px 7px; font-size: 14px; }
+  .guide-content td:first-child { min-width: 6em; }
+  .guide-content table.stacked, .stacked tbody, .stacked tr, .stacked td { display: block; }
+  .stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stacked tr { padding: 12px 0; border-bottom: 1px solid #d2d2d7; }
+  .guide-content .stacked td { border: 0; padding: 5px 0; }
+  .stacked td:first-child { font-size: 16px; }
+  .stacked td:not(:first-child)::before { content: attr(data-label); display: block; color: #515154; font-size: 13px; font-weight: 600; }
+  .blink-figure { padding: 16px 12px; }
+  .blink-figure text { font-size: 23px; }
+  .blink-controls { font-size: 14px; }
+}
+@media print {
+  .header, .editing-actions, aside, .to-contents, .blink-controls, footer { display: none !important; }
+  .guide-layout, .editing-intro { display: block; }
+  .guide-figure img { max-height: 30vh; width: auto; }
+  figure, tr, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .blink-figure { print-color-adjust: exact; }
+}
