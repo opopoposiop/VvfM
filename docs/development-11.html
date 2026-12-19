@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
-  <link href="column-visuals.css?v=f1804a3" rel="stylesheet"/>
+  <link href="column-visuals.css?v=d4a9502" rel="stylesheet"/>
   <style>
       .column-layout .guide-toc li { align-items: start; }
    .column-hero{background:#000;color:#f5f5f7}.column-hero .eyebrow,.column-hero .guide-note{color:#a1a1a6}.column-hero .lead{max-width:900px}.column-layout{padding-top:48px}.column-article p{margin-block:0 1.5em}.column-article h2{line-height:1.45}.column-layout .guide-toc li{padding-block:6px}.column-layout .guide-toc a{display:block;padding-block:0}.column-meta{font-size:14px;color:#a1a1a6}@media(max-width:650px){.column-layout{padding-top:24px}}.column-series{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:20px;font-size:14px}.column-series-title{font-weight:600}.column-series ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.column-series a,.column-series [aria-disabled="true"]{display:block;padding:9px 14px;border-radius:10px;background:#f5f5f7}.column-series a[aria-current="page"]{font-weight:600}.column-series [aria-disabled="true"]{color:#76767b;cursor:default}.column-table-scroll{max-width:100%;overflow-x:auto;margin-block:24px}.column-table-scroll table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.column-table-scroll caption{text-align:left;white-space:normal;color:#515154;padding-bottom:12px}.column-table-scroll th,.column-table-scroll td{padding:12px;border-bottom:1px solid #d2d2d7}.column-table-scroll thead{background:#f5f5f7}.column-table-scroll:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
@@ -171,7 +171,7 @@
 翌日 開き直しても そこから直せるか  <br>
 書き出した動画にも 二人の差は残るか</p>
 <p>ここで追いかけるのは その小さな修正だ  <br>
-二人の踊り手AとBは 仕組みを説明するための仮想例である</p>
+説明用に二人の踊り手AとBを並べ 右腕の動きを比べてみよう</p>
 </section>
 
 <section id="edit">
@@ -218,6 +218,15 @@ VMDの時間では1秒が30フレームなので 90と87の差は0.1秒  <br>
 0フレームからの通常出力なら 30 fpsでは先頭を0と数えて87番目と90番目  <br>
 60 fpsでは174番目と180番目に同じ評価時刻が来る  <br>
 コマ数の差は変わっても 二人の腕が止まる時間差は同じだ</p>
+<figure id="demo-video" class="guide-figure column-video">
+  <video controls playsinline preload="none" width="1600" height="1000"
+         src="media/columns/development-11.mp4" poster="media/columns/development-11.jpg"
+         aria-label="右腕を止める時刻をAだけ3フレーム早めた編集の前後" aria-describedby="demo-caption"></video>
+  <figcaption>
+    <span id="demo-caption">左は二人とも90フレームで右腕が止まる　右はAだけを87に早め 保存したプロジェクトを開き直して書き出した映像だ　後半は同じ動きをスローで見比べられる</span>
+    <br><a href="media/columns/development-11.mp4">MP4で開く（9.4秒）</a>
+  </figcaption>
+</figure>
 <p>ただし 腕が止まっても 袖はすぐには止まらない  <br>
 袖の揺れは その時刻までに腕がどう動いたかにも左右される  <br>
 <a href="development-08.html">第8回</a>と<a href="development-09.html">第9回</a>で扱ったボーンや物理の順序が ここで効いてくる</p>
@@ -268,7 +277,7 @@ VMDの時間では1秒が30フレームなので 90と87の差は0.1秒  <br>
 <section id="notes" class="column-notes">
 <h2>注記</h2>
 <ul>
-<li>二体の右腕と87→85の保存例は説明用　保存中の追加編集を分ける挙動は別のVMD試験で調べているが　この二体を使って編集・二度の保存・再起動・動画出力まで通した実測ではない</li>
+<li>比較動画はAの右腕のキーを90から87へ移し 保存後に開き直して出力したもの　保存中に87から85へ動かす場面は説明用の例で 保存中の追加編集を分ける挙動は別のVMDで確認した</li>
 <li>出力番号は開始位置が双方0で　作品の0フレームから両キーを含む範囲を　複数時刻の姿勢を一枚に重ねる露光積分なしで出力する計算例</li>
 <li>試作の作品切替計測はM2 Max一台　切替元と先は20レイヤーの作品で　物理はオフ　音声はなし　待ち時間の和には操作間の待機を含まない　配布版全体や他の機種の性能を示すものではない</li>
 <li>PMX・VMDを扱えることは Windows版MMDのプロジェクト形式・外部効果の完全互換や 描画・物理挙動の完全な一致を意味しない</li>

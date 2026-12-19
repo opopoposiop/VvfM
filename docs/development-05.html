@@ -30,7 +30,7 @@
   <meta content="summary_large_image" name="twitter:card"/>
   <link href="style.css" rel="stylesheet"/>
   <link href="guide.css" rel="stylesheet"/>
-  <link href="column-visuals.css?v=f1804a3" rel="stylesheet"/>
+  <link href="column-visuals.css?v=d4a9502" rel="stylesheet"/>
   <style>
    .column-hero{background:#000;color:#f5f5f7}.column-hero .eyebrow,.column-hero .guide-note{color:#a1a1a6}.column-hero .lead{max-width:900px}.column-layout{padding-top:48px}.column-article p{margin-block:0 1.5em}.column-article h2{line-height:1.45}.column-layout .guide-toc li{padding-block:6px}.column-layout .guide-toc a{display:block;padding-block:0}.column-meta{font-size:14px;color:#a1a1a6}@media(max-width:650px){.column-layout{padding-top:24px}}.column-series{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:20px;font-size:14px}.column-series-title{font-weight:600}.column-series ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.column-series a,.column-series [aria-disabled="true"]{display:block;padding:9px 14px;border-radius:10px;background:#f5f5f7}.column-series a[aria-current="page"]{font-weight:600}.column-series [aria-disabled="true"]{color:#76767b;cursor:default}.column-table-scroll{max-width:100%;overflow-x:auto;margin-block:24px}.column-table-scroll table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.column-table-scroll caption{text-align:left;white-space:normal;color:#515154;padding-bottom:12px}.column-table-scroll th,.column-table-scroll td{padding:12px;border-bottom:1px solid #d2d2d7}.column-table-scroll thead{background:#f5f5f7}.column-table-scroll:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
       /* 本文から読める用語注釈 */
@@ -285,6 +285,15 @@
       <p>人物マスクは その人物が見えている範囲を白黒の画像で示したものです<br/>
       人物ごとに明るさや色を調整するための手がかりになります<br/>
       深度は 手前から奥へどれだけ離れているかを表す情報で 奥行きに沿った処理に使えます</p>
+      <figure id="demo-video" class="guide-figure column-video">
+        <video controls playsinline preload="none" width="1600" height="1000"
+               src="media/columns/development-05.mp4" poster="media/columns/development-05.jpg"
+               aria-label="ペンライトのアプリ内表示と人物マスクを使った合成例" aria-describedby="demo-caption"></video>
+        <figcaption>
+          <span id="demo-caption">左はアプリの表示　右は背景に透明MOVを重ねた合成例です　右下の人物マスクで顔や衣装を保護し ペンライトの光を背景に広げました</span>
+          <br><a href="media/columns/development-05.mp4">MP4で開く（8秒）</a>
+        </figcaption>
+      </figure>
       <p>この出力はToonShader HQを選び 「4回積分・180度」をオフにした条件が対象です<br/>
       完成映像のMOVに加え 人物別の16 bitグレースケールPNG連番と 深度のEXR連番などを <code>.vmdpasses</code> フォルダーへまとめます<a class="note-ref" id="note-ref-4" href="#note-4" aria-label="文末の注記4を読む">[注記4]</a></p>
       <p>ただし 人物マスクは光学効果を加える前の見える範囲を表します<br/>

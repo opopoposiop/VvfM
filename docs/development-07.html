@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
-  <link href="column-visuals.css?v=f1804a3" rel="stylesheet"/>
+  <link href="column-visuals.css?v=d4a9502" rel="stylesheet"/>
   <style>
    .column-hero{background:#000;color:#f5f5f7}.column-hero .eyebrow,.column-hero .guide-note{color:#a1a1a6}.column-hero .lead{max-width:900px}.column-layout{padding-top:48px}.column-article p{margin-block:0 1.5em}.column-article h2{line-height:1.45}.column-layout .guide-toc li{padding-block:6px}.column-layout .guide-toc a{display:block;padding-block:0}.column-meta{font-size:14px;color:#a1a1a6}@media(max-width:650px){.column-layout{padding-top:24px}}.column-series{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:20px;font-size:14px}.column-series-title{font-weight:600}.column-series ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.column-series a,.column-series [aria-disabled="true"]{display:block;padding:9px 14px;border-radius:10px;background:#f5f5f7}.column-series a[aria-current="page"]{font-weight:600}.column-series [aria-disabled="true"]{color:#76767b;cursor:default}.column-table-scroll{max-width:100%;overflow-x:auto;margin-block:24px}.column-table-scroll table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.column-table-scroll caption{text-align:left;white-space:normal;color:#515154;padding-bottom:12px}.column-table-scroll th,.column-table-scroll td{padding:12px;border-bottom:1px solid #d2d2d7}.column-table-scroll thead{background:#f5f5f7}.column-table-scroll:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
       /* 本文から読める用語注釈 */
@@ -201,6 +201,15 @@
       <p>冒頭の笑顔に戻ります 再生を止め モーフモードで触りたい行を表示します 笑顔が強く見えたフレームに ちょうどキーがあるとは限りません 前後のキーの間で表情が変わっている途中かもしれないので 顔を見ながら数フレーム戻し 菱形にポインターを重ねて登録値を読みます</p>
       <p>笑顔が強すぎるなら キーのフレームで値を少し下げて試します 画面で試した値をキーに残すには「キー更新」で確定します 同じカットの表情を見比べたいなら カメラもフレームもそのままです</p>
       <p>一方 表情はそのままで笑い始めが早いなら 値を戻して 菱形を右へ少し移します グラフは <strong>横がフレーム 縦がモーフの値</strong>です 斜めに動かせば値も変わり得るので 移動後に登録値を確認します そのあと短くリピートして 顔が上がる動きと笑顔がどこで重なるかを見ます</p>
+      <figure id="demo-video" class="guide-figure column-video">
+        <video controls playsinline preload="none" width="1600" height="1136"
+               src="media/columns/development-07.mp4" poster="media/columns/development-07.jpg"
+               aria-label="波形に合わせてウインクを4コマ早める操作" aria-describedby="demo-caption"></video>
+        <figcaption>
+          <span id="demo-caption">波形の山で止めて ウインクのキーを166フレームから162フレームへ移します　同じ区間をもう一度再生すると 強い音にウインクが重なります</span>
+          <br><a href="media/columns/development-07.mp4">MP4で開く（13秒・音あり）</a>
+        </figcaption>
+      </figure>
       <p>波形を目印に探す 止めてひとつ直す 少し戻して同じ音からもう一度見る タイムラインを滑らかに送りたかったのは この行き来を途中で途切れさせたくなかったからです</p>
     </section>
     <section id="glossary" class="column-glossary">
