@@ -5,14 +5,17 @@
   display: grid;
   grid-template-columns: 0.93fr 1.07fr;
   align-items: center;
-  gap: clamp(32px, 5vw, 76px);
+  column-gap: clamp(32px, 5vw, 76px);
   padding-block: 42px 66px;
 }
 .editing-intro .eyebrow { color: #0066cc; }
 .editing-intro h1 { font-size: clamp(36px, 4.8vw, 62px); }
 .editing-intro .lead { font-size: clamp(18px, 1.7vw, 22px); font-weight: 550; margin: 0 0 22px; }
 .editing-intro .guide-note { line-height: 1.8; margin: 20px 0 0; }
-.editing-intro .guide-figure { margin: 0; }
+/* 見出しと説明の右に表紙を置きます。狭い画面では表情が切れないように、見出しの下に全体を表示します。 */
+.editing-heading { align-self: end; }
+.editing-summary { align-self: start; }
+.editing-intro .guide-figure { grid-column: 2; grid-row: 1 / 3; min-width: 0; margin: 0; }
 .editing-intro img { box-shadow: 0 15px 40px #14223a26; }
 .editing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 15px; }
 .editing-actions .button { font-size: 16px; padding: 10px 22px; }
@@ -66,7 +69,7 @@
 .blink-controls output { flex-basis: 100%; font-size: 15px; color: #ffe0ad; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .editing-intro { grid-template-columns: 1fr; padding-block: 24px 36px; }
-  .editing-intro .guide-figure { max-width: 630px; }
+  .editing-intro .guide-figure { grid-area: auto; margin-bottom: 24px; }
   .guide-toc { max-height: none; overflow: visible; }
   .guide-toc ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .guide-toc ul li:nth-child(n) { margin: 0; padding: 0; border: 0; }

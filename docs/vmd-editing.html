@@ -24,9 +24,14 @@
 <meta property="og:title" content="VMD編集ガイド｜VMD Viewer for Mac">
 <meta property="og:description" content="3つのキーでまばたきを作り、表情だけをVMDに保存。ボーン、口パク、カメラ、補間曲線の調整手順も紹介します。">
 <meta property="og:url" content="https://opopoposiop.github.io/VvfM/vmd-editing.html">
-<meta property="og:image" content="https://opopoposiop.github.io/VvfM/images/columns/VvfM-07-morph-timeline-build569.jpg">
-<meta property="og:image:alt" content="VvfMのモーフ編集画面とまばたきのタイムライン">
+<meta property="og:image" content="https://opopoposiop.github.io/VvfM/images/vmd-editing-eyecatch.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="振り向くダンサーのまばたきを3つのキーフレームで描いたイラスト">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://opopoposiop.github.io/VvfM/images/vmd-editing-eyecatch.jpg">
+<meta name="twitter:image:alt" content="振り向くダンサーのまばたきを3つのキーフレームで描いたイラスト">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="vmd-editing.css">
@@ -55,9 +60,15 @@
 <!-- 説明文とリンクは編集できます。目次・本文・外部リンクで共用する id はそのままにしてください。
      Codex用覚書　本文の変更時は VMD_EDITING.md の手順と版、まばたきの図も確認します。 -->
 <header class="editing-intro wrap">
-  <div>
+  <div class="editing-heading">
     <p class="eyebrow" lang="en">MOTION EDITING</p>
     <h1>VMD編集ガイド</h1>
+  </div>
+  <!-- 表紙を差し替える場合は、共有時に古い絵が出ないよう上の og:image と twitter:image も合わせて更新します。 -->
+  <figure class="guide-figure">
+    <a href="images/vmd-editing-eyecatch.jpg"><img src="images/vmd-editing-eyecatch.jpg" width="1672" height="941" fetchpriority="high" alt="振り向くダンサーが目を開き、閉じ、再び開く3つの表情と、その下に並ぶオレンジ色の菱形のキー"></a>
+  </figure>
+  <div class="editing-summary">
     <p class="lead">3つのキーでまばたきを作り、目の動きだけをVMDに保存してみましょう。</p>
     <p>VMD Viewer for Mac（VvfM）で、ポーズや表情を直したり、音に動きを合わせたり、カメラの寄り方を調整したりする手順を紹介します。</p>
     <div class="editing-actions">
@@ -67,10 +78,6 @@
     </div>
     <p class="guide-note">開発版 v0.59.57（build780）の日本語表示を基にしています。<a href="https://github.com/opopoposiop/VvfM/releases">配布版</a>では一部の機能やメニュー名が異なる場合があります。画面例は v0.58.4（build569）です。</p>
   </div>
-  <figure class="guide-figure">
-    <a href="images/columns/VvfM-07-morph-timeline-build569.jpg"><img src="images/columns/VvfM-07-morph-timeline-build569.jpg" alt="左でまばたきのモーフを選び、下のタイムラインで表情と音声波形を確認する画面" width="1600" height="1036" fetchpriority="high"></a>
-    <figcaption>オレンジの線がまばたきの強さ、菱形が登録したキーです。画像を選ぶと拡大できます。</figcaption>
-  </figure>
 </header>
 <div class="guide-layout wrap">
   <aside id="contents">
@@ -220,6 +227,10 @@
 
 <section id="timeline">
 <h2>キーの時刻を変える</h2>
+<figure class="guide-figure">
+  <a href="images/columns/VvfM-07-morph-timeline-build569.jpg"><img src="images/columns/VvfM-07-morph-timeline-build569.jpg" alt="左でまばたきのモーフを選び、下のタイムラインで表情と音声波形を確認する画面" width="1600" height="1036" loading="lazy" decoding="async"></a>
+  <figcaption>オレンジの線がまばたきの強さ、菱形が登録したキーです。画像を選ぶと拡大できます。</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
