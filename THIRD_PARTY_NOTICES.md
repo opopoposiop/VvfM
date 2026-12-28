@@ -11,6 +11,52 @@
 - [MMDayo_MobFesのMIT原文](Licenses/MMDayo_MobFes/LICENSE)：Copyright (c) 2026 opopoposiop, opoposio。元の許諾を保持します。原文の収録によって外部のPMX・エフェクト一式を新たに配布するものではありません。
 - Bullet内の追加通知・出典は[ライセンス原文一覧](Licenses/README.md)と[原文の取得元・ハッシュ](Licenses/manifest.json)を参照してください。
 
+## Optional motion inbetweening
+
+The vmd-inbetween helper uses the C interface headers from
+[ONNX Runtime 1.32.0](https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0)
+under the [Microsoft MIT license](Licenses/ONNXRuntime-MIT.txt).
+Only the C declarations are included (trailing whitespace removed).
+The signed arm64 runtime library, MotionBricks SOMA FP32 model and SOMA
+reference skeleton are separately supplied by the user. No runtime library,
+weights, skeleton, NVIDIA code or motion samples are distributed with Viewer.
+See the upstream [MotionBricks terms](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/README.md#license)
+and [model agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/).
+
+## GGX area-light lookup tables
+
+The VvfM rectangular light uses the two half-float lookup tables from Eric Heitz,
+Jonathan Dupuy, Stephen Hill and David Neubelt, *Real-Time Polygonal-Light
+Shading with Linearly Transformed Cosines*, ACM Transactions on Graphics 35(4),
+2016. The packaged atlas concatenates the two DDS pixel payloads from
+revision `31e5e96b54f98f33098f8503003119ba2231a1c6`. The authors' notice is
+included with the tables in the application's Photoreal resource directory.
+[Source and license](https://github.com/selfshadow/ltc_code/tree/31e5e96b54f98f33098f8503003119ba2231a1c6)
+
+## LiteDOF HC
+
+The type1 depth-of-field renderer adapts the optics, layered bokeh and complex
+convolution kernel from akeru’s LiteDOF HC (September 2021) to Metal.
+The author permits use, modification and redistribution and provides the
+effect without warranty, as stated in the distribution’s Japanese readme.
+
+## MikuDanceStudio PMX bone evaluation
+
+- Reference: [MikuDanceStudio 10.17](https://github.com/jstzwj/MikuDanceStudio/tree/fa8914a4dbb69d5cdbb1666105925c817325ae23), MIT.
+- Adapted implementation: `Sources/VMDViewer/Animation/PMXBoneEvaluationPlan.swift` and `PMXBoneEvaluationState.swift` (loader-derived plan, stage/layer A–E passes and CCD limits).
+- The original notice is preserved byte-for-byte in [Licenses/MikuDanceStudio/LICENSE](Licenses/MikuDanceStudio/LICENSE); its source blob and hash are recorded in the license manifest.
+- This is a modified Swift implementation. Numerical comparison with a portable source host does not establish complete MDS/MMD renderer compatibility.
+
+## Local MCP helper
+
+The bundled `vmd-viewer-mcp` helper links the Model Context Protocol Swift SDK,
+SwiftLog, Swift System and EventSource. Their revisions are pinned in
+the development project’s `Package.resolved`. The original licenses and notices are included with the app:
+[Swift SDK](Licenses/ViewerMCP/swift-sdk/LICENSE),
+[SwiftLog](Licenses/ViewerMCP/swift-log/LICENSE.txt) and its [notice](Licenses/ViewerMCP/swift-log/NOTICE.txt),
+[Swift System](Licenses/ViewerMCP/swift-system/LICENSE.txt), and
+[EventSource](Licenses/ViewerMCP/eventsource/LICENSE.md).
+
 ## Bullet Continuous Collision Detection and Physics Library 3.25
 
 VMD Viewer adds a thread-local scheduler context to `btThreads.h/.cpp` for
@@ -26,9 +72,17 @@ Scalar and soft-body worlds retain their original solver-body mapping.
 `btCollisionDispatcherMt.cpp/.h` exposes the merge phase and
 `btSimulationIslandManagerMt.cpp/.h` counts active islands before merging.
 
+VMD Viewer modifies `btGeneric6DofConstraint.cpp` so a locked translational
+axis retains its bilateral solver row even at zero positional error. This
+prevents velocity accumulation when PMX mode-2 bodies are position-synchronized
+each step. The modification is marked in the source (v0.56.50).
+
 VMD Viewer includes the required Bullet 3.25 bridge sources under
 `Sources/MMDBulletBridge`.  The source distribution carries the following
 zlib license notice (also present in `Sources/MMDBulletBridge/Bullet-LICENSE.txt`):
+
+The following is Bullet's general upstream notice. The file-specific terms
+listed below also apply to the included subset.
 
 The files in this repository are licensed under the zlib license, except for the files under 'Extras' and examples/ThirdPartyLibs.
 
@@ -44,6 +98,38 @@ subject to the following restrictions:
 1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required.
 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.
 3. This notice may not be removed or altered from any source distribution.
+
+### Additional notices within the Bullet source subset
+
+The original license files below are preserved byte for byte in `Licenses`.
+[License provenance](Licenses/manifest.json) records their fixed upstream
+locations and hashes. ODE and GIMPACT are distributed under their original
+BSD options; their source headers and alternative grants are not removed.
+
+- **Discregrid / btMiniSDF:** `BulletCollision/CollisionShapes/btMiniSDF.cpp`
+  is based on Discregrid. Copyright (c) 2017 Dan Koschier.
+  [MIT license and disclaimer](Licenses/Bullet/Discregrid/LICENSE).
+- **Open Dynamics Engine / Dantzig LCP:**
+  `BulletDynamics/MLCPSolvers/btDantzigLCP.cpp/.h` retain the original
+  Copyright (C) 2001,2002 Russell L. Smith notice.
+  [Original BSD license](Licenses/Bullet/ODE/LICENSE-BSD.TXT), Copyright
+  (c) 2001-2007 Russell L. Smith, is the selected distribution option.
+- **libccd / MPR:** `BulletCollision/NarrowPhaseCollision/btMprPenetration.h`
+  was ported from libccd and credits Copyright (c) 2012 Daniel Fiser.
+  [BSD license, institutional attribution and disclaimer](Licenses/Bullet/libccd/BSD-LICENSE).
+- **GIMPACT:** `BulletCollision/Gimpact/gim_*` credits Copyright (c) 2006
+  Francisco Leon Najera. [Original BSD license](Licenses/Bullet/GIMPACT/GIMPACT-LICENSE-BSD.TXT),
+  naming Francisco León, is the selected distribution option.
+
+`BulletCollision/NarrowPhaseCollision/btVoronoiSimplexSolver.cpp` carries the
+following required attribution:
+
+Parts of the source are "from the book Real-Time Collision Detection by
+Christer Ericson, published by Morgan Kaufmann Publishers,
+(c) 2005 Elsevier Inc."
+
+The permission and attribution statement carried by that source is retained
+in [Real-Time-Collision-Detection.txt](Licenses/Bullet/Real-Time-Collision-Detection.txt).
 
 ### PMX 2.1 SoftBody subset (v0.56.0)
 

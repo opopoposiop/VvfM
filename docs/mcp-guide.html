@@ -17,12 +17,12 @@
 <meta name="google-site-verification" content="J-O5AVknDOoGeZmMIt8It_xiSTIsqs5Ke5Kr5aalyoA" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VMD Viewer for Mac MCP はじめての操作マニュアル</title>
-<meta name="description" content="VvfM v0.59.52のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
+<meta name="description" content="VvfM v0.63.16のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
 <link rel="canonical" href="https://opopoposiop.github.io/VvfM/mcp-guide.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="VMD Viewer for Mac MCP はじめての操作マニュアル">
-<meta property="og:description" content="VvfM v0.59.52のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
+<meta property="og:description" content="VvfM v0.63.16のCodex連携ガイド 同じMacでの接続から プレビュー 表情キーの登録と取り消しまで">
 <meta property="og:url" content="https://opopoposiop.github.io/VvfM/mcp-guide.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/vvfm-eyecatch.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,9 +59,9 @@
 <header class="guide-intro wrap">
 <p class="eyebrow">CODEX INTEGRATION</p>
 <h1>VMD Viewer for Mac MCP はじめての操作マニュアル</h1>
-<p><strong>最新の配布版：<a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">v0.59.52</a></strong><br><strong>必要なもの：M2以降のMac・macOS 14以降・同じMacで動くCodex CLI</strong></p>
+<p><strong>最新の配布版：<a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.63.16">v0.63.16（build 827）</a></strong><br><strong>必要なもの：M2以降のMac・macOS 14以降・同じMacで動くCodex CLI</strong></p>
 <p>MCPは、Codexが起動中のVMD Viewer for Mac（VvfM）に作品の状態を問い合わせるための接続です。「120Fの顔を見せて」「このカットだけカメラを少し引いたらどうなる？」と日本語で頼めます。まずは作品を変えずに見て、気に入った変更だけを登録します。</p>
-<p>基本手順の確認基準は v0.59.19 です。v0.59.36 からは透過MOVの指定コマを黒・白背景で比較できます。v0.59.52 では、書き出し前に投影動画の接続も点検できます。</p>
+<p>基本手順の確認基準は v0.59.19 です。v0.59.36 からは透過MOVの指定コマを黒・白背景で比較できます。書き出し前には投影動画の接続も点検できます。</p>
 <a class="button" href="#connect">接続手順へ ↓</a>
 </header>
 <div class="guide-layout wrap">
@@ -69,7 +69,7 @@
 <article class="guide-content mcp-manual">
 <section id="connect"><h2>1. Macで接続する</h2>
 <ol>
-<li>VvfM v0.59.52を「アプリケーション」フォルダに入れて起動します。練習用の作品を開き、再生を止め、モデルを1体選択します。</li>
+<li>VvfM v0.63.16を「アプリケーション」フォルダに入れて起動します。練習用の作品を開き、再生を止め、モデルを1体選択します。</li>
 <li>VvfMの <strong>設定 → 一般 → 外部連携 → Codexとの共有</strong> をONにします。英語表示では <strong lang="en">Settings… → General → External Tools → Share with Codex</strong> です。初回はポーズ・カメラ・材質の変更許可をすべてOFFにしておきます。</li>
 <li>同じMac・同じmacOSログインユーザーで「ターミナル」を開き、Codex CLIに次の接続先を登録します。</li>
 </ol>
@@ -108,6 +108,10 @@
 <tr><th scope="row">カメラ構図の調整</th><td>120Fで手が切れないようカメラを少し引いて、元の構図と比べて</td><td>カメラのキー登録を許可</td></tr>
 <tr><th scope="row">材質の表示切替</th><td>前髪と髪飾りを非表示にした候補を、同じコマで見比べたい</td><td>材質の表示変更を許可</td></tr>
 </tbody></table></div>
+<h3 id="foot-support">足裏とつま先を分けて調べる</h3>
+<p>v0.63.16では、<a href="vmd-editing.html#foot-support">モデルごとに測ったかかととつま先</a>を指定して、同じ支点が6コマ以上続く区間の補正を比較できます。支点の指定を省くと従来の「1点固定」です。</p>
+<p>Codexには<strong>シーンのフレーム番号</strong>を伝えます。開始オフセットが5Fのとき、アプリのモデル10〜30Fはシーン15〜35Fです。足の左右、床の高さ、靴底の座標を確認したうえで、次のように依頼します。</p>
+<blockquote class="guide-callout"><p>シーン15〜35Fの左足を、指定したかかと・つま先の支点で調べて。足裏で支える区間とつま先で支える区間を分け、足元の現在の動きと候補を並べて。まだ登録や保存はしないで。</p></blockquote>
 <p><strong>候補を見るだけなら、表の許可はOFFのままです。</strong> 足のターンは意図した動きでも滑りの候補になる場合があります。カメラの余白も骨の位置を基準に調べるため、指先や髪先まで入っているかは画像で確認します。材質の表示を採用しても、元のPMXファイルは書き換えず、そのモデル個体のプロジェクト設定を変更します。</p>
 </section>
 <section id="trouble"><h2>5. つながらない・登録できないとき</h2>
@@ -119,7 +123,7 @@
 <li><strong>候補を登録できない</strong>：再生を止め、目的に合う許可を確認します。プレビュー後に作品や編集状態を変えた場合は、候補を作り直して比較してから登録します。</li>
 </ul>
 <p><strong>作業の終わり</strong>：必要な変更をVvfMの画面で保存し、「Codexとの共有」をOFFにするか、VvfMを終了します。編集許可は共有終了・次回起動時にOFFに戻ります。</p>
-<p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.59.52">配布と更新内容</a> · <a href="https://opopoposiop.github.io/VvfM/getting-started.html">VvfM導入ガイド</a> · <a href="https://opopoposiop.github.io/VvfM/video-export.html">動画出力ガイド</a></p>
+<p><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.63.16">配布と更新内容</a> · <a href="https://opopoposiop.github.io/VvfM/getting-started.html">VvfM導入ガイド</a> · <a href="https://opopoposiop.github.io/VvfM/video-export.html">動画出力ガイド</a></p>
 </section>
 </article>
 </div>

@@ -78,6 +78,20 @@
       "sha256": "18dd067501c47b445934f2f299217bfbb66ded1b75169b85073ec31041e34e6f",
       "notice_scope": "Upstream license reference for MMDayo_MobFes; no PMX/effect package is newly bundled and no complete secondary-source audit is asserted.",
       "distribution_choice": "Preserve the upstream MIT permission and copyright notice. The supplemental VMD Viewer EULA does not restrict it."
+    },
+    {
+      "path": "MikuDanceStudio/LICENSE",
+      "source_url": "https://github.com/jstzwj/MikuDanceStudio/blob/fa8914a4dbb69d5cdbb1666105925c817325ae23/LICENSE",
+      "source_git_blob_sha": "6f1e25e05cc49d29650007cc383a58b267986fec",
+      "license": "MIT",
+      "encoding": "utf-8",
+      "byte_preserving": true,
+      "sha256": "d808f870fd8fe49e6d1e34f763d9f2590bb619a10f009f934257e2ff7c968dfc",
+      "covered_source": [
+        "Sources/VMDViewer/Animation/PMXBoneEvaluationPlan.swift",
+        "Sources/VMDViewer/Animation/PMXBoneEvaluationState.swift"
+      ],
+      "distribution_choice": "Adapted stage/layer evaluation and CCD arithmetic; original MIT notice retained."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 更新日: 2026-10-31
 
-VMD Viewerのアプリ本体のソースコードは非公開とし、アプリはバイナリ形式で公開する予定です。このリポジトリのMIT Licenseと、将来のアプリ独自バイナリに対する補足EULAは、次のとおり対象を分けます。
+VMD Viewerのアプリ本体のソースコードは非公開とし、Mac版アプリは[GitHub Releases](https://github.com/opopoposiop/VvfM/releases)でバイナリ形式で配布しています。このリポジトリのMIT Licenseと、将来のアプリ独自バイナリに対する補足EULAは、次のとおり対象を分けます。
 
 | 対象 | 適用条件 |
 | --- | --- |

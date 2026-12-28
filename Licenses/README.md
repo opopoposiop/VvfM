@@ -12,10 +12,13 @@ GitHubトップの「License」タブ表示用に、ルートへ [LICENSE-EULA-j
 
 ## 保持する許諾原文
 
-以下は開発側で保管する原文・取得記録のコピーです。ファイル名、文字コード、改行、ハッシュを保持しています。[manifest.json](manifest.json)に取得元とハッシュを記録しています。
+以下は開発側で保管する原文・取得記録のコピーです。ファイル名、文字コード、改行、ハッシュを保持しています。Bullet、MMDayo_MobFes、MikuDanceStudioの取得元とハッシュは[manifest.json](manifest.json)に記録しています。ONNX RuntimeとMCPヘルパーの原文は[v0.63.16](https://github.com/opopoposiop/VvfM/releases/tag/v0.63.16)のアプリ内の同名ファイルと照合しています。
 
 | ファイル | 対象・内容 |
 | --- | --- |
+| [ONNXRuntime-MIT.txt](ONNXRuntime-MIT.txt) | AI中割りのヘルパーが使用するONNX Runtime 1.32.0のCインターフェイス。推論ライブラリ、学習済みモデルと基準骨格は別途用意します。 |
+| [MikuDanceStudio/LICENSE](MikuDanceStudio/LICENSE) | PMXのボーン評価で参照したMikuDanceStudioのMIT原文。 |
+| [Swift SDK](ViewerMCP/swift-sdk/LICENSE)・[SwiftLog](ViewerMCP/swift-log/LICENSE.txt)と[通知](ViewerMCP/swift-log/NOTICE.txt)・[Swift System](ViewerMCP/swift-system/LICENSE.txt)・[EventSource](ViewerMCP/eventsource/LICENSE.md) | 同梱MCPヘルパーで使用するライブラリの許諾原文と通知。 |
 | [MMDayo_MobFes/LICENSE](MMDayo_MobFes/LICENSE) | MMDayo_MobFesのMIT。Copyright (c) 2026 opopoposiop, opoposio。 |
 | [Bullet/Discregrid/LICENSE](Bullet/Discregrid/LICENSE) | Discregrid由来のBulletコードに関するMIT。 |
 | [Bullet/ODE/LICENSE-BSD.TXT](Bullet/ODE/LICENSE-BSD.TXT) | Bullet内のDantzig LCPに関するODEのBSD原文。 |

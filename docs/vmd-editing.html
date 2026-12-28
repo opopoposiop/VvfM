@@ -17,12 +17,12 @@
 <meta name="google-site-verification" content="J-O5AVknDOoGeZmMIt8It_xiSTIsqs5Ke5Kr5aalyoA" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VMD編集ガイド｜ボーン・表情・カメラの操作と保存｜VvfM</title>
-<meta name="description" content="VMD Viewer for Mac（VvfM）でキーフレームを登録し、ボーン・モーフ・カメラを編集する方法。まばたきの練習、口パクと目線、補間曲線、範囲を指定したVMD保存を図と画面例で解説します。">
+<meta name="description" content="VMD Viewer for Mac（VvfM）でキーフレームを登録し、ボーン・モーフ・カメラを編集する方法。まばたきの練習から、v0.63.16の支点別の足滑り補正、体格差補正、AI中割りの比較、VMD保存までを解説します。">
 <link rel="canonical" href="https://opopoposiop.github.io/VvfM/vmd-editing.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="VMD編集ガイド｜VMD Viewer for Mac">
-<meta property="og:description" content="3つのキーでまばたきを作り、表情だけをVMDに保存。ボーン、口パク、カメラ、補間曲線の調整手順も紹介します。">
+<meta property="og:description" content="3つのキーでまばたきを作り、表情だけをVMDに保存。v0.63.16の足滑り・体格差の補正と片腕のAI中割りの比較も紹介します。">
 <meta property="og:url" content="https://opopoposiop.github.io/VvfM/vmd-editing.html">
 <meta property="og:image" content="https://opopoposiop.github.io/VvfM/images/vmd-editing-eyecatch.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -76,7 +76,7 @@
       <a href="#contents">目次から探す ↓</a>
       <a href="https://github.com/opopoposiop/VvfM/blob/main/VMD_EDITING.md">Markdown版 ↗</a>
     </div>
-    <p class="guide-note">開発版 v0.59.57（build780）の日本語表示を基にしています。<a href="https://github.com/opopoposiop/VvfM/releases">配布版</a>では一部の機能やメニュー名が異なる場合があります。画面例は v0.58.4（build569）です。</p>
+    <p class="guide-note"><a href="https://github.com/opopoposiop/VvfM/releases/tag/v0.63.16">配布版 v0.63.16（build 827）</a> の日本語表示に合わせて、2026年12月28日に更新しました。画面例は v0.58.4（build569）です。</p>
   </div>
 </header>
 <div class="guide-layout wrap">
@@ -92,6 +92,9 @@
         <li><a href="#layers">レイヤーと重み</a></li>
         <li><a href="#ik">表示・IK・物理</a></li>
         <li><a href="#contact">めり込みと足滑り</a></li>
+        <li><a href="#foot-support">支点別の接地補正</a></li>
+        <li><a href="#proportions">体格差補正</a></li>
+        <li><a href="#inbetween">AI中割りの比較</a></li>
         <li><a href="#morph">モーフ編集</a></li>
         <li><a href="#adjust">キーの一括補正</a></li>
         <li><a href="#auto-blink">自動まばたき</a></li>
@@ -289,6 +292,8 @@
 </tr>
 </tbody>
 </table>
+<p><strong>波形が重なっていても、菱形をつかめます。</strong> モーフ・ボーン・カメラの「音声波形」をオンにすると、下のキー行に音声が半透明で重なります。ボーンとカメラで補間欄を開くと、波形は補間欄の下に移ります。作品を開いたときや音声を差し替えたときも表示が更新されます。</p>
+<p><strong>重ねて離すか、通り過ぎるかで結果が変わります。</strong> 例えば同じボーンの同じレイヤーで80fのキーを84fのキーに重ね、そのまま85fまで動かすと、元の84fのキーは補間も含めて戻ります。84fで離すと置き換わります。⌘Zを1回押せば両方を元に戻せます。表示・IK行では1コマ分をまとめて扱います。</p>
 <p><strong>一つの動きだけを遅らせるなら、そのキーを選んでドラッグします。</strong> 1フレーム挿入すると現在位置以降のキーが1コマ後ろへ移ります。1フレーム削除すると現在位置のキーが消え、それより後のキーが1コマ前へ詰まります。</p>
 <p>挿入・削除は、ボーン／モーフ編集では選択モデルのボーン・モーフ・表示と IK に及びます。カメラ編集では選択中のカメラとシーン共通の照明・影・HQ キーに作用します。DoF の光学・焦点キーは動きません。</p>
 <p>貼り付け先ですでに同じ対象のキーがある場合は置き換わることがあります。操作後に前後のコマも確認し、意図と違えば <span class="shortcut">⌘Z</span> で戻します。</p>
@@ -419,12 +424,56 @@
 <li>「補正レイヤーを適用」で腕・ひじ・手首の補正が加わります。袖との隙間と手先の動きを再生して確認します。動きすぎた場合は <span class="shortcut">⌘Z</span> で戻し、強さを下げて再生成します。</li>
 </ol>
 <h3 id="foot-contact">足の接地補正（実験的）</h3>
+<p><strong>足元の1点を固定する場合</strong>は「1点固定」を使います。かかとが上がる動きには、下の<a href="#foot-support">支点別</a>を試してください。</p>
 <ol>
 <li><strong>編集 → 足の接地補正（実験的）…</strong> で左右の足とモデル内の範囲を指定します。標準的な足 IK と水平な床を想定した機能です。対象区間の足 IK は ON にします。</li>
 <li>「床の高さ（world Y）」「足首から靴底まで」「接触点の前後（足local Z）」を靴と床に合わせ、「強さ」を 0〜1 で入力します。</li>
 <li>「接地区間を提案」→「提案区間を選択」で足を固定する区間を選ぶか、手動で開始・終了を指定します。足を上げるコマまで含めないようにします。</li>
 <li>「補正候補を生成」で補正後に残るずれを確認し、「補正レイヤーを追加／再生成」を押します。着地直前と離れる直後も再生し、膝が跳ねたり、つま先が床に入ったりしないかを確認します。</li>
 </ol>
+<h3 id="foot-support">支点別に足滑りを補正する</h3>
+<p>かかとを上げても、つま先が床を滑らないようにしたいときに使います。<strong>「足裏支持」はかかととつま先、「つま先支持」は前足部を固定</strong>します。平らで動かない床と標準の足IKが対象です。</p>
+<ol>
+<li>再生を止め、補正するモデルを選び、<strong>編集 → 足の接地補正（実験的）… → 支点別</strong> を開きます。左右どちらかの足を選び、接地中の「基準モデルF」と床の高さを指定します。</li>
+<li>「靴底を表示」を押します。側面図でかかと（橙）とつま先（青）を靴底に合わせ、正面図で左右の位置を確かめます。「つま先骨に追従」を変えたら、つま先を指定し直します。</li>
+<li>モデル側の開始・終了を指定し、「接地区間を提案」を押します。<strong>同じ支点が6コマ以上続く区間</strong>を選びます。1回に調べられるのは両端を含めて1,800コマまでです。離地、足IKがオフになる箇所、支点の切り替わりで区間を分けます。</li>
+<li>「補正候補を生成」→「床線と軌跡を表示」で、左の現在の足元と右の候補を見比べます。両端では補正がゼロに戻るので、区間の端や膝の動きも確認します。膝が急に曲がる場合は、区間を短くするか強さを下げます。</li>
+<li>「補正レイヤーを追加」を押すと、選んだ片足・一区間の足IKの移動だけが加わります。元のVMDは残ります。⌘Zで取り消せます。再編集するにはプロジェクトを保存し、「既存の区間を開く」を使います。</li>
+</ol>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="proportions">
+<h2>体格の異なるモデルで手足を合わせる</h2>
+<p>同じ振り付けでも、腕の長さが違うと手が頬から浮くことがあります。<strong>見本のモデルをA、直したいモデルをB</strong>として、接触している区間だけを調整します。</p>
+<ol>
+<li>同じ作品にAとBを読み込み、同じ基本VMDを割り当てます。Bのロックを解除して選択し、再生を止めて <strong>編集 → 体格差補正（実験的）…</strong> を開きます。</li>
+<li>「元モデル A」と移植先 B を確認します。モデル側の開始・終了を指定し、「体格を比較」で肩幅や手足の長さを比べます。骨の対応に警告があれば「骨を個別に指定」で見直します。</li>
+<li>「接点の校正」で<strong>両モデル</strong>の接点を合わせます。頬に触れる手や合わせた両手は6〜180コマで、手のひらと相手の面が向き合うように指定します。片足で支える場合は6〜1,800コマで、床の高さと靴底の支点をそれぞれ指定します。</li>
+<li>「補正候補を生成」で、見本・現在・候補を比較します。「接点を拡大」で隙間やめり込みを確かめます。元の手が触れていない、腕が届かない、途中で軸足が変わるときは、区間や接点を見直します。</li>
+<li>「候補を比較」を表示したまま「適用」を押します。Bにだけ腕・ひじ・手首の回転、または片足の足IK移動が加わります。腕の補正は一組ずつ取り消し、ミュート、削除ができます。再生成にはAが必要です。腕と足の両方を直す場合は腕から始めます。</li>
+</ol>
+<p class="attention"><strong>旧版用の原本は⌥⌘Sで分けてください。</strong> 支点別の足補正を保存すると形式64以上、体格差補正の腕を保存すると65以上になり、v0.59.52では開けません。校正や生成の記録はプロジェクトに残ります。標準VMDを渡す場合は、レイヤーを合成して別名で書き出します。<a href="https://github.com/opopoposiop/VvfM/blob/main/GUIDE.md#作業を保存する">保存形式の一覧</a></p>
+<a href="#contents" class="to-contents">目次に戻る ↑</a>
+</section>
+
+<section id="inbetween">
+<h2>片腕のAI中割りを比較する</h2>
+<p class="attention"><strong>v0.63.16は候補の生成と比較までです。</strong> 「編集 → AI中割り（実験的）…」で、通常のVMD補間と片腕の動きの候補を見比べられます。候補は作品に適用できず、プロジェクト、VMD、動画にも入りません。</p>
+<ol>
+<li>両足が動かず、手や腕が体・衣装・物に触れない区間で再生を止めます。左右どちらかの腕・ひじ・手首のうち、基本モーションの同じ1行で2キーを選びます。間隔は17〜57コマの4コマ刻み（17、21、25、29…）です。</li>
+<li>例えば右腕の10fと39fを選ぶと、比較するのは右腕・右ひじ・右手首の11〜38fです。開始側は7〜10fを参照します。終点で止めるときは「停止」、その先の動きも使うときは「通過」を選びます。</li>
+<li>「両足の支点」で左右の靴底のかかと・つま先を指定し、「入力を確認」を押します。<strong>ここまでは追加ファイル不要です。</strong> 途中に既存キーがある、足が滑る、支点が移るといった場合は、キーを消さずに別の区間で試します。</li>
+<li>「推論フォルダを選択…」で下記の3ファイルを置いたフォルダを指定します。「回転差分」は予測と現在の回転の差を使い、「軌道IK（試験）」はひじと手首の予測位置を追います。初期の強さは0.08です。</li>
+<li>「候補を生成」を押し、通常は左に出る現在の動きと右の候補を比較します。正面・側面や腕の拡大、短いループで手首の軌跡を見ます。「方式名を伏せて比較」では左右がランダムになります。「破棄」で元の編集に戻れます。</li>
+</ol>
+<h3 id="inbetween-files">候補の生成に必要なファイル</h3>
+<p>3ファイルをアプリや作品の外の同じフォルダに置きます。配布ZIPには含まれず、自動取得も行いません。取得前に<a href="https://github.com/NVlabs/motionbricks/tree/54fc563aeaaf819a753d72cc9fdc6713989cdd43#license">MotionBricksの配布条件</a>と各ファイルの利用条件を確認してください。</p>
+<ul>
+<li><a href="https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/motionbricks/assets/onnx/soma/mmm_v6_soma_fp32.onnx">mmm_v6_soma_fp32.onnx</a>　MotionBricks v0.2.0のSOMA FP32モデル。Git LFSのポインタではなく、757,864,273バイトの実ファイルを使います。</li>
+<li><a href="https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/motionbricks/assets/human/soma_base_skel_minimal_no_root.usd">soma_base_skel_minimal_no_root.usd</a>　同じ版の基準骨格です。</li>
+<li><a href="https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0">libonnxruntime.1.32.0.dylib</a>　ONNX Runtimeの <code>onnxruntime-osx-arm64-1.32.0.tgz</code> を展開し、<code>lib</code> 内の版番号付き本体を使います。付属のライセンスと通知も保管します。</li>
+</ul>
 <a href="#contents" class="to-contents">目次に戻る ↑</a>
 </section>
 
@@ -459,6 +508,7 @@
 </table>
 <figure class="guide-figure"><a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/07-morph-controls.png"><img src="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/07-morph-controls.png" width="350" height="460" alt="目のモーフ操作ウインドウ。まばたきや笑いの各行で数値欄の右に登録ボタンがある" loading="lazy" decoding="async"></a><figcaption>複数のモーフを操作するときは、各行の右側で登録します。</figcaption></figure>
 <p>「モーフ操作ウインドウ」はボーンやカメラを編集中でも開けます。笑顔とまばたきを同時に変えたら、それぞれの行で登録します。<strong>スライダーは 0〜1</strong> ですが、数値欄では負の値や 1 を超える値も入力できます。表情が崩れたら、まず数値を確認します。</p>
+<p><strong>⌘Sで保存されるのは登録済みのキーです。</strong> 作品の切り替え、回復コピーの復元、終了時に「キー未登録のモーフがあります」と出たら、「キー登録に戻る」を選びます。残したい行ごとに登録し、保存してから操作をやり直してください。シークや再生の前にも登録しておきます。</p>
 <p>左のチェックはタイムラインに表示する行を選びます。チェックを外してもキーは残ります。「表示中を縦選択」は、範囲指定中ならその区間、指定がなければ現在のコマで、表示しているモーフのキーをまとめて選びます。<a href="https://raw.githubusercontent.com/opopoposiop/VvfM/main/images/v0.58.4-build569/06-morph-timeline.png">値グラフの画面例</a></p>
 <a href="#contents" class="to-contents">目次に戻る ↑</a>
 </section>
@@ -550,6 +600,7 @@
 <li>「要調整」の区間と、カメラが切り替わる前後を再生します。生成時は物理を使わないため、物理 ON の再生でも目線を確認します。</li>
 </ol>
 <p><strong>顔のアップで寄り目が気になる場合</strong>は、手動で基準を登録してから「調整」→「近接補正」で「画面の奥を見る」を試します。モデルの大きさに合わせて「1mのシーン単位」を入力します。両目を一緒に動かすモデルでは、左右の視線が十分に開かないことがあります。</p>
+<p>「一括校正」では補正角を入力すると数値の候補が変わります。画像は「比較を作成」を押したときに更新されます。モデルや視点を変えたときは「入力を読み直す」で比較元を更新します。</p>
 <p><strong>登録済みの視線を少しだけ直す場合</strong>は「一括校正」で範囲と補正角を指定します。モデル本人から見て左・上がプラス、右・下がマイナスです。「基準キーを保護」を確認し、「比較を作成」で見比べてから「両目キーへ一括適用」を押します。対象は基本モーションの両目キーで、対象ボーンに追加レイヤーがある場合は使えません。</p>
 <a href="#contents" class="to-contents">目次に戻る ↑</a>
 </section>
