@@ -4,6 +4,18 @@
 
 ## [v0.63.16](https://github.com/opopoposiop/VvfM/releases/tag/v0.63.16)（2026-12-28）
 
+### v0.63.16／build827 対応資料
+
+> **ご注意**　v0.63.16のタグには旧版の資料が含まれており、タグ内のスペックシートはv0.59.52のZIPにリンクしています。v0.63.16のアプリは、リリースページの「Assets」から `VMD.Viewer.app.zip` をダウンロードしてください。
+
+- [一般ユーザーマニュアル](https://github.com/opopoposiop/VvfM/blob/d6af41c421d90030fcc7a51b68e69c175bcea96f/GUIDE.md)
+- [技術ガイド](https://github.com/opopoposiop/VvfM/blob/d6af41c421d90030fcc7a51b68e69c175bcea96f/VvfM_Technical_Note.md)
+- [VMD編集ガイド](https://github.com/opopoposiop/VvfM/blob/d6af41c421d90030fcc7a51b68e69c175bcea96f/VMD_EDITING.md)
+- [スペックシート](https://github.com/opopoposiop/VvfM/blob/d6af41c421d90030fcc7a51b68e69c175bcea96f/docs/spec-sheet/VMDViewer_SpecSheet_ja.md)
+- [更新履歴](https://github.com/opopoposiop/VvfM/blob/d6af41c421d90030fcc7a51b68e69c175bcea96f/CHANGELOG.md)
+
+---
+
 モーション編集機能の拡充、複数モデルの再生パフォーマンス向上、大規模なモーション編集時の応答性改善を行いました。
 
 ### 新機能
